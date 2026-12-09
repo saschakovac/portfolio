@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nathan Mursch — Web Development, UX Design & German</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#18181B',
+            slateText: '#52525B',
+            subtleBorder: '#E4E4E7',
+            goldAccent: '#B48A3E',
+            goldTint: '#F5EFE3',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Newsreader', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-goldTint selection:text-ink">
+
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 rounded-lg border border-subtleBorder bg-ink px-4 py-3 text-sm text-paper shadow-lg transition-all">
+    <span class="h-2 w-2 rounded-full bg-goldAccent"></span>
+    <span id="toastMessage">Copied to clipboard</span>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-subtleBorder bg-paper/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-10">
+      <a href="#top" class="font-medium tracking-tight text-ink hover:text-goldAccent transition-colors">
+        Nathan Mursch
+      </a>
+
+      <nav class="flex items-center gap-5 sm:gap-8 text-sm text-slateText">
+        <a href="#about" class="hidden sm:inline hover:text-ink transition-colors" data-i18n="navAbout">About</a>
+        <a href="#approach" class="hidden sm:inline hover:text-ink transition-colors" data-i18n="navApproach">Approach</a>
+        <a href="#work" class="hover:text-ink transition-colors" data-i18n="navWork">Work</a>
+        <a href="#contact" class="hover:text-ink transition-colors" data-i18n="navContact">Contact</a>
+
+        <div class="flex items-center rounded-md border border-subtleBorder bg-white p-0.5 font-mono text-xs" role="group" aria-label="Language toggle">
+          <button type="button" id="btnEn" onclick="setLanguage('en')" class="rounded px-2 py-1 font-medium bg-ink text-paper transition-colors">
+            EN
+          </button>
+          <button type="button" id="btnDe" onclick="setLanguage('de')" class="rounded px-2 py-1 text-slateText hover:text-ink transition-colors">
+            DE
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-5xl px-6 sm:px-10">
+
+    <section id="about" class="border-b border-subtleBorder py-20 sm:py-28">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-widest text-goldAccent mb-5" data-i18n="heroPrompt">
+          hello, i am —
+        </p>
+
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal leading-[1.12] tracking-tight text-ink mb-8">
+          <span data-i18n="heroHeadline">
+            Nathan Mursch, a dual major student at Purdue University studying <span class="italic">web development & design</span> and <span class="italic">german</span>.
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-lg leading-relaxed text-slateText mb-6" data-i18n="heroBio1">
+          I’m pursuing a dual major in <strong class="font-medium text-ink">Web Development &amp; Design</strong> and <strong class="font-medium text-ink">German</strong>. Studying both interface systems and human language has shaped how I look at design: good software, much like good translation, removes unnecessary friction so people can focus on what they actually came to do.
+        </p>
+
+        <p class="text-base sm:text-lg leading-relaxed text-slateText mb-10" data-i18n="heroBio2">
+          I care about optimisation over clutter, intentional structure, and paying close attention to how everyday tools shape the way we think.
+        </p>
+
+        <p class="text-base sm:text-lg leading-relaxed text-slateText mb-10" data-i18n="heroBio2">
+          I care about clarity over clutter, intentional structure, and paying close attention to how everyday tools either help or quietly frustrate the people using them.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-subtleBorder pt-6 font-mono text-xs text-slateText">
+          <div>
+            <span class="block text-ink/50 mb-1" data-i18n="metaEduLabel">EDUCATION</span>
+            <span class="text-ink">Purdue University ’28</span>
+          </div>
+          <div>
+            <span class="block text-ink/50 mb-1" data-i18n="metaMajorLabel">DISCIPLINES</span>
+            <span class="text-ink" data-i18n="metaMajorVal">Web Dev &amp; Design + German</span>
+          </div>
+          <div>
+            <span class="block text-ink/50 mb-1" data-i18n="metaFocusLabel">CURRENTLY</span>
+            <span class="text-ink" data-i18n="metaFocusVal">Intern @ McLaren Automotive</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" class="border-b border-subtleBorder py-20 sm:py-24">
+      <div class="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-goldAccent mb-3" data-i18n="approachPrompt">
+            this is what i enjoy making —
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink" data-i18n="approachTitle">
+            Structured systems with a human perspective.
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-slateText">01 / PHILOSOPHY</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="rounded-xl border border-subtleBorder bg-white p-7 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-goldAccent">01</span>
+            <h3 class="mt-3 text-lg font-medium text-ink" data-i18n="pillar1Title">
+              Human-Centered Websites
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slateText" data-i18n="pillar1Desc">
+              Observing real workflows, identifying inefficient designs and reworking them into clear improvements for all users.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-subtleBorder font-mono text-[11px] text-slateText">
+            Research · Wireframing · Usability
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-subtleBorder bg-white p-7 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-goldAccent">02</span>
+            <h3 class="mt-3 text-lg font-medium text-ink" data-i18n="pillar2Title">
+              Clean Front-End Web
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slateText" data-i18n="pillar2Desc">
+              Building responsive, accessible interfaces with semantic structure and restrained visual hierarchy—where every element on the screen earns its place.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-subtleBorder font-mono text-[11px] text-slateText">
+            HTML · CSS · JavaScript · UI Systems
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-subtleBorder bg-white p-7 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-goldAccent">03</span>
+            <h3 class="mt-3 text-lg font-medium text-ink" data-i18n="pillar3Title">
+              Anything!
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slateText" data-i18n="pillar3Desc">
+              From creating websites to apps, games and tools, I enjoy creating anything I have the passion for.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-subtleBorder font-mono text-[11px] text-slateText">
+            Java · React · Vue · API · C#
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="border-b border-subtleBorder py-20 sm:py-24">
+      <div class="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-goldAccent mb-3" data-i18n="workPrompt">
+            i made this —
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink" data-i18n="workTitle">
+            Selected Work &amp; Case Studies
+          </h2>
+          <p class="mt-2 text-sm text-slateText max-w-xl" data-i18n="workSubtitle">
+            Project documentation is currently being curated. Each slot below is structured around the core questions of my design process and can be previewed or edited directly.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="resetAllPlaceholders()"
+          id="resetBtn"
+          class="hidden self-start sm:self-end rounded-lg border border-subtleBorder bg-white px-3.5 py-2 font-mono text-xs text-slateText hover:text-ink hover:border-ink transition-colors"
+        >
+          Reset Placeholders
+        </button>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 gap-6">
+      </div>
+    </section>
+
+    <footer id="contact" class="py-20 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-10">
+        <div class="max-w-xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-goldAccent mb-3" data-i18n="footerPrompt">
+            want to see more? —
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink mb-4" data-i18n="footerTitle">
+            Thanks for stopping by. Let’s start a conversation.
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed text-slateText" data-i18n="footerBody">
+            Whether you want to talk about websites, or German culture and literature, or even gaming, feel free to reach out.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:items-end gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onclick="copyEmail()"
+              class="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper hover:bg-ink/85 transition-colors"
+            >
+              nmursch@purdue.edu
+            </button>
+            <a
+              href="https://linkedin.com/in/nmursch"
+              class="rounded-lg border border-subtleBorder bg-white px-4 py-2.5 text-sm font-medium text-ink hover:border-ink transition-colors"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href="https://github.com/saschakovac"
+              class="rounded-lg border border-subtleBorder bg-white px-4 py-2.5 text-sm font-medium text-ink hover:border-ink transition-colors"
+            >
+              GitHub ↗
+            </a>
+          </div>
+
+          <div class="flex items-center gap-6 pt-2 font-mono text-xs text-slateText">
+            <span>© 2026 Nathan Mursch</span>
+            <a href="#top" class="text-ink hover:text-goldAccent transition-colors" data-i18n="backToTop">
+              good bye ↑
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-subtleBorder bg-paper p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between border-b border-subtleBorder pb-4">
+        <div>
+          <span id="modalIndex" class="font-mono text-xs text-goldAccent">PROJECT 01</span>
+          <h3 id="modalTitle" class="font-serif text-2xl text-ink mt-1">Case Study Structure</h3>
+        </div>
+        <button type="button" onclick="closeModal()" class="rounded-lg p-2 text-slateText hover:bg-subtleBorder/50 hover:text-ink transition-colors" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-4 flex gap-2 border-b border-subtleBorder pb-4">
+        <button type="button" id="tabPreview" onclick="switchModalTab('preview')" class="rounded-md bg-ink px-3 py-1.5 font-mono text-xs text-paper">
+          Case Study Template
+        </button>
+        <button type="button" id="tabEdit" onclick="switchModalTab('edit')" class="rounded-md border border-subtleBorder bg-white px-3 py-1.5 font-mono text-xs text-slateText hover:text-ink">
+          Fill / Edit Slot
+        </button>
+      </div>
+
+      <div id="modalPreviewPane" class="mt-6 space-y-5 text-sm">
+        <div class="rounded-xl border border-dashed border-subtleBorder bg-white p-5">
+          <p class="font-mono text-xs text-goldAccent uppercase mb-1">01 · What &amp; Why (Problem Space)</p>
+          <p id="prevWhatWhy" class="text-slateText leading-relaxed"></p>
+        </div>
+
+        <div class="rounded-xl border border-dashed border-subtleBorder bg-white p-5">
+          <p class="font-mono text-xs text-goldAccent uppercase mb-1">02 · How (Research, Sketches &amp; Prototypes)</p>
+          <p id="prevHow" class="text-slateText leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-dashed border-subtleBorder bg-white p-5">
+            <p class="font-mono text-xs text-goldAccent uppercase mb-1">03 · With Whom (Role &amp; Team)</p>
+            <p id="prevWith" class="text-slateText leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl border border-dashed border-subtleBorder bg-white p-5">
+            <p class="font-mono text-xs text-goldAccent uppercase mb-1">04 · When &amp; Where (Context)</p>
+            <p id="prevWhenWhere" class="text-slateText leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <form id="modalEditPane" onsubmit="saveProjectSlot(event)" class="mt-6 hidden space-y-4 text-sm">
+        <div>
+          <label class="block font-mono text-xs text-slateText mb-1">Project Title</label>
+          <input type="text" id="editTitle" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slateText mb-1">Tag / Category</label>
+          <input type="text" id="editTag" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slateText mb-1">What &amp; Why (Problem Space &amp; Motivation)</label>
+          <textarea id="editWhatWhy" rows="2" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block font-mono text-xs text-slateText mb-1">How (Inquiry, Low-Fi Prototypes &amp; Testing)</label>
+          <textarea id="editHow" rows="2" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-xs text-slateText mb-1">With Whom (Individual or Team Role)</label>
+            <input type="text" id="editWith" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-slateText mb-1">When &amp; Where</label>
+            <input type="text" id="editWhenWhere" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-subtleBorder">
+          <button type="button" onclick="switchModalTab('preview')" class="rounded-lg border border-subtleBorder bg-white px-4 py-2 text-xs font-mono text-slateText hover:text-ink">
+            Cancel
+          </button>
+          <button type="submit" class="rounded-lg bg-ink px-4 py-2 text-xs font-mono text-paper hover:bg-ink/85">
+            Save to Slot
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        navAbout: 'About',
+        navApproach: 'Approach',
+        navWork: 'Work',
+        navContact: 'Contact',
+        heroPrompt: 'hello, i am —',
+        heroHeadline: 'Nathan Mursch, a dual major student at Purdue University studying <span class="italic">web development & design</span> and <span class="italic">german</span>.',
+        heroBio1: 'I’m pursuing a dual major in <strong class="font-medium text-ink">Web Development &amp; Design</strong> and <strong class="font-medium text-ink">German</strong>. Studying both interface systems and human language has shaped how I look at design: good software, much like good translation, removes unnecessary friction so people can focus on what they actually came to do.',
+        heroBio2: 'I care about optimisation over clutter, intentional structure, and paying close attention to how everyday tools shape the way we think.',
+        metaEduLabel: 'EDUCATION',
+        metaMajorLabel: 'DISCIPLINES',
+        metaMajorVal: 'Web Dev &amp; Design + German',
+        metaFocusLabel: 'CURRENTLY',
+        metaFocusVal: 'UXD Studio I (CGT 17208)',
+        approachPrompt: 'this is what i enjoy making —',
+        approachTitle: 'Structured systems with a human perspective.',
+        pillar1Title: 'Human-Centered Websites',
+        pillar1Desc: 'Observing real workflows, identifying inefficient designs and reworking them into clear improvements for all users.',
+        pillar2Title: 'Clean Front-End Web',
+        pillar2Desc: 'Building responsive, accessible interfaces with semantic structure and restrained visual hierarchy—where every element on the screen earns its place.',
+        pillar3Title: 'Anything!',
+        pillar3Desc: 'From creating websites to apps, games and tools, I enjoy creating anything I have the passion for.',
+        workPrompt: 'i made this —',
+        workTitle: 'Selected Work &amp; Case Studies',
+        workSubtitle: 'Project documentation is currently being curated. Each slot below is structured around the core questions of my design process and can be previewed or edited directly.',
+        footerPrompt: 'want to see more? —',
+        footerTitle: 'Thanks for stopping by. Let’s start a conversation.',
+        footerBody: 'Whether you want to talk about websites, or German culture and literature, or even gaming, feel free to reach out.',
+        backToTop: 'good bye ↑',
+      },
+      de: {
+        navAbout: 'Über mich',
+        navApproach: 'Ansatz',
+        navWork: 'Projekte',
+        navContact: 'Kontakt',
+        heroPrompt: 'hallo, ich bin —',
+        heroHeadline: 'Nathan Mursch, ein Doppelstudent an der Purdue University in <span class="italic">Web Development &amp; Design</span> und <span class="italic">Germanistik</span>.',
+        heroBio1: 'Ich absolviere ein Doppelstudium in <strong class="font-medium text-ink">Web Development &amp; Design</strong> und <strong class="font-medium text-ink">Germanistik</strong>. Die Beschäftigung mit digitalen Systemen und menschlicher Sprache prägt meinen Blick auf Gestaltung: Gute Software beseitigt – genau wie eine gute Übersetzung – unnötige Reibung, damit sich Menschen auf das Wesentliche konzentrieren können.',
+        heroBio2: 'Mir geht es um Optimierung statt Überfluss, durchdachte Struktur und einen genauen Blick dafür, wie alltägliche Werkzeuge unsere Denkweise prägen.',
+        metaEduLabel: 'AUSBILDUNG',
+        metaMajorLabel: 'STUDIENFÄCHER',
+        metaMajorVal: 'Web Dev &amp; Design + Germanistik',
+        metaFocusLabel: 'AKTUELL',
+        metaFocusVal: 'UXD Studio I (CGT 17208)',
+        approachPrompt: 'was ich gerne gestalte —',
+        approachTitle: 'Strukturierte Systeme mit menschlicher Perspektive.',
+        pillar1Title: 'Nutzerzentrierte Websites',
+        pillar1Desc: 'Reale Arbeitsabläufe beobachten, ineffiziente Designs erkennen und sie zu klaren Verbesserungen für alle Nutzer umgestalten.',
+        pillar2Title: 'Klares Front-End Web',
+        pillar2Desc: 'Responsive, barrierefreie Weboberflächen mit semantischer Struktur und ruhiger visueller Hierarchie – bei denen jedes Element auf dem Bildschirm seinen Platz verdient.',
+        pillar3Title: 'Alles Mögliche!',
+        pillar3Desc: 'Von Websites über Apps bis hin zu Spielen und Tools – ich entwickle gerne alles, wofür ich Leidenschaft habe.',
+        workPrompt: 'das habe ich gemacht —',
+        workTitle: 'Ausgewählte Arbeiten &amp; Fallstudien',
+        workSubtitle: 'Die Projektdokumentationen werden aktuell zusammengestellt. Jeder Platzhalter folgt den Leitfragen meines Designprozesses und kann direkt angesehen oder bearbeitet werden.',
+        footerPrompt: 'lust auf mehr? —',
+        footerTitle: 'Danke fürs Vorbeischauen. Kommen wir ins Gespräch.',
+        footerBody: 'Ob über Websites, deutsche Kultur und Literatur oder auch über Gaming – schreib mir gerne eine Nachricht.',
+        backToTop: 'auf wiedersehen ↑',
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = translations[lang];
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const btnEn = document.getElementById('btnEn');
+      const btnDe = document.getElementById('btnDe');
+
+      if (lang === 'en') {
+        btnEn.className = 'rounded px-2 py-1 font-medium bg-ink text-paper transition-colors';
+        btnDe.className = 'rounded px-2 py-1 text-slateText hover:text-ink transition-colors';
+      } else {
+        btnDe.className = 'rounded px-2 py-1 font-medium bg-ink text-paper transition-colors';
+        btnEn.className = 'rounded px-2 py-1 text-slateText hover:text-ink transition-colors';
+      }
+    }
+
+    // Default clean project placeholders mapped to CGT 17208 rubric prompts
+    const defaultProjects = [
+      {
+        id: 1,
+        number: '01',
+        status: 'PLACEHOLDER · READY FOR CASE STUDY',
+        title: 'Project 01 — Coming Soon',
+        tag: 'Placeholder',
+        whatWhy: '[Placeholder]',
+        how: '[Placeholder]',
+        withWhom: '[Placeholder]',
+        whenWhere: '[Placeholder]'
+      },
+      {
+        id: 2,
+        number: '02',
+        status: 'PLACEHOLDER · READY FOR CASE STUDY',
+        title: 'Project 02 — Coming Soon',
+        tag: 'Placeholder',
+        whatWhy: '[Placeholder]',
+        how: '[Placeholder]',
+        withWhom: '[Placeholder]',
+        whenWhere: '[Placeholder]'
+      },
+      {
+        id: 3,
+        number: '03',
+        status: 'PLACEHOLDER · READY FOR CASE STUDY',
+        title: 'Project 03 — Coming Soon',
+        tag: 'Placeholder',
+        whatWhy: '[Placeholder]',
+        how: '[Placeholder]',
+        withWhom: '[Placeholder]',
+        whenWhere: '[Placeholder]'
+      }
+    ];
+
+    let projects = JSON.parse(localStorage.getItem('nathan_portfolio_slots')) || JSON.parse(JSON.stringify(defaultProjects));
+    let activeProjectIndex = 0;
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const isModified = JSON.stringify(projects) !== JSON.stringify(defaultProjects);
+      const resetBtn = document.getElementById('resetBtn');
+      if (isModified) {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      grid.innerHTML = projects.map((proj, idx) => `
+        <article class="group rounded-2xl border border-dashed border-subtleBorder bg-white/70 hover:bg-white hover:border-ink/40 p-6 sm:p-8 transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-subtleBorder pb-5">
+            <div>
+              <div class="flex items-center gap-3 mb-2">
+                <span class="font-mono text-xs text-goldAccent">PROJECT ${proj.number}</span>
+                <span class="rounded-full bg-paper border border-subtleBorder px-2.5 py-0.5 font-mono text-[11px] text-slateText">
+                  ${proj.status}
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ink">${proj.title}</h3>
+            </div>
+
+            <div class="flex items-center gap-2 self-start sm:self-center">
+              <button
+                type="button"
+                onclick="openModal(${idx}, 'preview')"
+                class="rounded-lg border border-subtleBorder bg-paper px-3.5 py-2 font-mono text-xs text-ink hover:border-ink transition-colors"
+              >
+                View Template
+              </button>
+              <button
+                type="button"
+                onclick="openModal(${idx}, 'edit')"
+                class="rounded-lg bg-ink px-3.5 py-2 font-mono text-xs text-paper hover:bg-ink/85 transition-colors"
+              >
+                + Add Content
+              </button>
+            </div>
+          </div>
+
+          <!-- Conversational Prompt Preview Strip -->
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div>
+              <span class="block font-mono text-[11px] text-ink/50 mb-1">FOCUS</span>
+              <span class="text-slateText">${proj.tag}</span>
+            </div>
+            <div>
+              <span class="block font-mono text-[11px] text-ink/50 mb-1">WHAT &amp; WHY</span>
+              <span class="text-slateText line-clamp-2">${proj.whatWhy}</span>
+            </div>
+            <div>
+              <span class="block font-mono text-[11px] text-ink/50 mb-1">WITH WHOM</span>
+              <span class="text-slateText">${proj.withWhom}</span>
+            </div>
+            <div>
+              <span class="block font-mono text-[11px] text-ink/50 mb-1">WHEN &amp; WHERE</span>
+              <span class="text-slateText">${proj.whenWhere}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openModal(index, tab = 'preview') {
+      activeProjectIndex = index;
+      const proj = projects[index];
+
+      document.getElementById('modalIndex').textContent = `PROJECT ${proj.number}`;
+      document.getElementById('modalTitle').textContent = proj.title;
+
+      // Populate Preview
+      document.getElementById('prevWhatWhy').textContent = proj.whatWhy;
+      document.getElementById('prevHow').textContent = proj.how;
+      document.getElementById('prevWith').textContent = proj.withWhom;
+      document.getElementById('prevWhenWhere').textContent = proj.whenWhere;
+
+      // Populate Edit Form
+      document.getElementById('editTitle').value = proj.title;
+      document.getElementById('editTag').value = proj.tag;
+      document.getElementById('editWhatWhy').value = proj.whatWhy;
+      document.getElementById('editHow').value = proj.how;
+      document.getElementById('editWith').value = proj.withWhom;
+      document.getElementById('editWhenWhere').value = proj.whenWhere;
+
+      switchModalTab(tab);
+
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchModalTab(tab) {
+      const previewPane = document.getElementById('modalPreviewPane');
+      const editPane = document.getElementById('modalEditPane');
+      const tabPreview = document.getElementById('tabPreview');
+      const tabEdit = document.getElementById('tabEdit');
+
+      if (tab === 'preview') {
+        previewPane.classList.remove('hidden');
+        editPane.classList.add('hidden');
+        tabPreview.className = 'rounded-md bg-ink px-3 py-1.5 font-mono text-xs text-paper';
+        tabEdit.className = 'rounded-md border border-subtleBorder bg-white px-3 py-1.5 font-mono text-xs text-slateText hover:text-ink';
+      } else {
+        previewPane.classList.add('hidden');
+        editPane.classList.remove('hidden');
+        tabEdit.className = 'rounded-md bg-ink px-3 py-1.5 font-mono text-xs text-paper';
+        tabPreview.className = 'rounded-md border border-subtleBorder bg-white px-3 py-1.5 font-mono text-xs text-slateText hover:text-ink';
+      }
+    }
+
+    function saveProjectSlot(event) {
+      event.preventDefault();
+      projects[activeProjectIndex] = {
+        ...projects[activeProjectIndex],
+        status: 'DRAFT CASE STUDY',
+        title: document.getElementById('editTitle').value.trim(),
+        tag: document.getElementById('editTag').value.trim(),
+        whatWhy: document.getElementById('editWhatWhy').value.trim(),
+        how: document.getElementById('editHow').value.trim(),
+        withWhom: document.getElementById('editWith').value.trim(),
+        whenWhere: document.getElementById('editWhenWhere').value.trim(),
+      };
+
+      localStorage.setItem('nathan_portfolio_slots', JSON.stringify(projects));
+      renderProjects();
+      closeModal();
+      showToast('Project placeholder updated');
+    }
+
+    function resetAllPlaceholders() {
+      projects = JSON.parse(JSON.stringify(defaultProjects));
+      localStorage.removeItem('nathan_portfolio_slots');
+      renderProjects();
+      showToast('Placeholders reset to default');
+    }
+
+    function copyEmail() {
+      const email = 'nmursch@purdue.edu';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Copied nmursch@purdue.edu to clipboard');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // Close modal on Escape key or backdrop click
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+    document.getElementById('projectModal').addEventListener('click', (e) => {
+      if (e.target.id === 'projectModal') closeModal();
+    });
+
+    // Initialize
+    renderProjects();
+  </script>
+</body>
+</html>
