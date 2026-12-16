@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nathan Mursch — Web Development, UX Design & German</title>
+  <meta name="description" content="Portfolio of Nathan Mursch — Web Development &amp; Design and German dual major at Purdue University." />
+  <title>Nathan Mursch - Portfolio</title>
   <script>
     (function () {
       const savedTheme = localStorage.getItem('nathan_portfolio_theme');
@@ -47,6 +48,40 @@
       },
     };
   </script>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes cascadeReveal {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+          filter: blur(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+          filter: blur(0);
+        }
+      }
+
+      .cascade-item,
+      .cascade-word {
+        opacity: 0;
+      }
+
+      .cascade-item.is-visible {
+        animation: cascadeReveal 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--cascade-delay, 0ms) both;
+      }
+
+      .cascade-word {
+        display: inline-block;
+        will-change: opacity, transform, filter;
+      }
+
+      .cascade-word.is-visible {
+        animation: cascadeReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--cascade-delay, 0ms) both;
+      }
+    }
+  </style>
 </head>
 <body class="bg-paper text-ink dark:bg-darkPaper dark:text-darkInk font-sans antialiased selection:bg-goldTint selection:text-ink dark:selection:bg-darkGoldTint dark:selection:text-darkInk transition-colors duration-200">
 
@@ -63,7 +98,7 @@
 
       <nav class="flex items-center gap-4 sm:gap-7 text-sm text-slateText dark:text-darkSlate">
         <a href="#about" class="hidden sm:inline hover:text-ink dark:hover:text-darkInk transition-colors" data-i18n="navAbout">About</a>
-        <a href="#approach" class="hidden sm:inline hover:text-ink dark:hover:text-darkInk transition-colors" data-i18n="navApproach">Approach</a>
+        <a href="#experience" class="hidden sm:inline hover:text-ink dark:hover:text-darkInk transition-colors" data-i18n="navExperience">Experience</a>
         <a href="#work" class="hover:text-ink dark:hover:text-darkInk transition-colors" data-i18n="navWork">Work</a>
         <a href="#contact" class="hover:text-ink dark:hover:text-darkInk transition-colors" data-i18n="navContact">Contact</a>
 
@@ -74,22 +109,23 @@
             onclick="toggleTheme()"
             aria-label="Toggle dark mode"
             title="Toggle theme"
-            class="flex h-7 w-7 items-center justify-center rounded-md border border-subtleBorder bg-white text-slateText hover:text-ink hover:border-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkSlate dark:hover:text-darkInk dark:hover:border-darkSlate transition-colors"
+            class="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-md border border-subtleBorder bg-white text-slateText hover:text-ink hover:border-ink hover:scale-105 active:scale-90 dark:border-darkBorder dark:bg-darkCard dark:text-darkSlate dark:hover:text-darkInk dark:hover:border-darkSlate transition-all duration-200"
           >
-            <svg id="iconSun" class="hidden dark:block h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg id="iconSun" class="pointer-events-none absolute h-3.5 w-3.5 opacity-0 scale-50 -rotate-90 dark:opacity-100 dark:scale-100 dark:rotate-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
             </svg>
-            <svg id="iconMoon" class="block dark:hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg id="iconMoon" class="pointer-events-none absolute h-3.5 w-3.5 opacity-100 scale-100 rotate-0 dark:opacity-0 dark:scale-50 dark:rotate-90 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
           </button>
 
-          <div class="flex items-center rounded-md border border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard p-0.5 font-mono text-xs" role="group" aria-label="Language toggle">
-            <button type="button" id="btnEn" onclick="setLanguage('en')" class="rounded px-2 py-1 font-medium bg-ink text-paper dark:bg-darkInk dark:text-darkPaper transition-colors">
+          <div class="relative grid grid-cols-2 items-center rounded-md border border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard p-0.5 font-mono text-xs" role="group" aria-label="Language toggle">
+            <span id="langSlider" aria-hidden="true" class="pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded bg-ink dark:bg-darkInk transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
+            <button type="button" id="btnEn" onclick="setLanguage('en')" class="relative z-10 rounded px-2 py-1 font-medium text-paper dark:text-darkPaper transition-colors duration-200">
               EN
             </button>
-            <button type="button" id="btnDe" onclick="setLanguage('de')" class="rounded px-2 py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors">
+            <button type="button" id="btnDe" onclick="setLanguage('de')" class="relative z-10 rounded px-2 py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors duration-200">
               DE
             </button>
           </div>
@@ -102,38 +138,38 @@
 
     <section id="about" class="border-b border-subtleBorder dark:border-darkBorder py-20 sm:py-28">
       <div class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-widest text-goldAccent dark:text-darkGold mb-5" data-i18n="heroPrompt">
+        <p class="cascade-item font-mono text-xs uppercase tracking-widest text-goldAccent dark:text-darkGold mb-5" style="--cascade-delay: 40ms" data-i18n="heroPrompt">
           hello, i am —
         </p>
 
         <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal leading-[1.12] tracking-tight text-ink dark:text-darkInk mb-8">
-          <span data-i18n="heroHeadline">
+          <span id="heroHeadline" data-i18n="heroHeadline">
             Nathan Mursch, a dual major student at Purdue University studying <span class="italic">web development & design</span> and <span class="italic">german</span>.
           </span>
         </h1>
 
-        <p class="text-base sm:text-lg leading-relaxed text-slateText dark:text-darkSlate mb-6" data-i18n="heroBio1">
-          I’m pursuing a dual major in <strong class="font-medium text-ink dark:text-darkInk">Web Development &amp; Design</strong> and <strong class="font-medium text-ink dark:text-darkInk">German</strong>. Studying both interface systems and human language has shaped how I look at design: good software, much like good translation, removes unnecessary friction so people can focus on what they actually came to do.
+        <p class="cascade-item text-base sm:text-lg leading-relaxed text-slateText dark:text-darkSlate mb-6" style="--cascade-delay: 340ms" data-i18n="heroBio1">
+          Hi, I'm Nathan! I’m pursuing a dual major in <strong class="font-medium text-ink dark:text-darkInk">Web Development &amp; Design</strong> and <strong class="font-medium text-ink dark:text-darkInk">German</strong>. I have passion for anything and everything to do with computers; I love building real world solutions to any minute problems I find.
         </p>
 
-        <p class="text-base sm:text-lg leading-relaxed text-slateText dark:text-darkSlate mb-10" data-i18n="heroBio2">
-          I care about optimisation over clutter, intentional structure, and paying close attention to how everyday tools shape the way we think.
+        <p class="cascade-item text-base sm:text-lg leading-relaxed text-slateText dark:text-darkSlate mb-6" style="--cascade-delay: 440ms" data-i18n="heroBio2">
+          With multiple personal projects and a completed internship @ Links Unlimited Inc., I have tangible experience in the field and want to find new ways to improve myself and the world!
         </p>
 
-        <p class="text-base sm:text-lg leading-relaxed text-slateText dark:text-darkSlate mb-10" data-i18n="heroBio2">
-          I care about clarity over clutter, intentional structure, and paying close attention to how everyday tools either help or quietly frustrate the people using them.
+        <p class="cascade-item text-base sm:text-lg leading-relaxed text-slateText dark:text-darkSlate mb-10" style="--cascade-delay: 540ms" data-i18n="heroBio3">
+          Though I am a web development and design major, I have lots of experience with more software engineering and programming languages, including Java, Python, SQL, C#, and more. I am always looking to learn new skills and improve my existing ones.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-subtleBorder dark:border-darkBorder pt-6 font-mono text-xs text-slateText dark:text-darkSlate">
-          <div>
+          <div class="cascade-item" style="--cascade-delay: 620ms">
             <span class="block text-ink/50 dark:text-darkInk/50 mb-1" data-i18n="metaEduLabel">EDUCATION</span>
-            <span class="text-ink dark:text-darkInk">Purdue University ’28</span>
+            <span class="text-ink dark:text-darkInk">Purdue University, WL</span>
           </div>
-          <div>
-            <span class="block text-ink/50 dark:text-darkInk/50 mb-1" data-i18n="metaMajorLabel">DISCIPLINES</span>
-            <span class="text-ink dark:text-darkInk" data-i18n="metaMajorVal">Web Dev &amp; Design + German</span>
+          <div class="cascade-item" style="--cascade-delay: 690ms">
+            <span class="block text-ink/50 dark:text-darkInk/50 mb-1" data-i18n="metaMajorLabel">SKILLS</span>
+            <span class="text-ink dark:text-darkInk" data-i18n="metaMajorVal">Full Stack, Java, Python, SQL, C#...</span>
           </div>
-          <div>
+          <div class="cascade-item" style="--cascade-delay: 760ms">
             <span class="block text-ink/50 dark:text-darkInk/50 mb-1" data-i18n="metaFocusLabel">CURRENTLY</span>
             <span class="text-ink dark:text-darkInk" data-i18n="metaFocusVal">Intern @ McLaren Automotive</span>
           </div>
@@ -141,89 +177,86 @@
       </div>
     </section>
 
-    <section id="approach" class="border-b border-subtleBorder dark:border-darkBorder py-20 sm:py-24">
-      <div class="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <section id="experience" class="border-b border-subtleBorder dark:border-darkBorder py-20 sm:py-24">
+      <div class="cascade-item mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4" style="--cascade-delay: 0ms">
         <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-goldAccent dark:text-darkGold mb-3" data-i18n="approachPrompt">
-            this is what i enjoy making —
+          <p class="font-mono text-xs uppercase tracking-widest text-goldAccent dark:text-darkGold mb-3" data-i18n="expPrompt">
+            where i've worked —
           </p>
-          <h2 class="font-serif text-3xl sm:text-4xl text-ink dark:text-darkInk" data-i18n="approachTitle">
-            Structured systems with a human perspective.
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink dark:text-darkInk" data-i18n="expTitle">
+            Experience &amp; Education
           </h2>
         </div>
-        <p class="font-mono text-xs text-slateText dark:text-darkSlate">01 / PHILOSOPHY</p>
+        <p class="font-mono text-xs text-slateText dark:text-darkSlate" data-i18n="expSectionTag">01 / EXPERIENCE</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="rounded-xl border border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard p-7 flex flex-col justify-between transition-colors">
-          <div>
-            <span class="font-mono text-xs text-goldAccent dark:text-darkGold">01</span>
-            <h3 class="mt-3 text-lg font-medium text-ink dark:text-darkInk" data-i18n="pillar1Title">
-              Human-Centered Websites
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-slateText dark:text-darkSlate" data-i18n="pillar1Desc">
-              Observing real workflows, identifying inefficient designs and reworking them into clear improvements for all users.
-            </p>
+      <!-- Edit experience entries directly below -->
+      <div class="divide-y divide-subtleBorder dark:divide-darkBorder rounded-2xl border border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard transition-colors">
+        <div class="cascade-item p-6 sm:p-8 flex flex-col md:flex-row md:items-start gap-4 md:gap-10" style="--cascade-delay: 80ms">
+          <div class="md:w-56 shrink-0">
+            <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-[11px] text-goldAccent dark:text-darkGold mb-2" data-i18n="exp1Period">
+              ONGOING
+            </span>
+            <p class="font-medium text-ink dark:text-darkInk">McLaren Automotive</p>
+            <p class="font-mono text-xs text-slateText dark:text-darkSlate mt-1" data-i18n="exp1Type">Internship</p>
           </div>
-          <div class="mt-6 pt-4 border-t border-subtleBorder dark:border-darkBorder font-mono text-[11px] text-slateText dark:text-darkSlate">
-            Research · Wireframing · Usability
+          <div class="flex-1">
+            <h3 class="text-lg font-medium text-ink dark:text-darkInk" data-i18n="exp1Role">Software / Web Development Intern</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slateText dark:text-darkSlate" data-i18n="exp1Desc">
+              Supporting web and software development initiatives, building internal tools, and collaborating with engineering teams to streamline workflows and digital systems.
+            </p>
           </div>
         </div>
 
-        <div class="rounded-xl border border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard p-7 flex flex-col justify-between transition-colors">
-          <div>
-            <span class="font-mono text-xs text-goldAccent dark:text-darkGold">02</span>
-            <h3 class="mt-3 text-lg font-medium text-ink dark:text-darkInk" data-i18n="pillar2Title">
-              Clean Front-End Web
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-slateText dark:text-darkSlate" data-i18n="pillar2Desc">
-              Building responsive, accessible interfaces with semantic structure and restrained visual hierarchy—where every element on the screen earns its place.
-            </p>
+        <div class="cascade-item p-6 sm:p-8 flex flex-col md:flex-row md:items-start gap-4 md:gap-10" style="--cascade-delay: 160ms">
+          <div class="md:w-56 shrink-0">
+            <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-[11px] text-slateText dark:text-darkSlate mb-2" data-i18n="exp2Period">
+              COMPLETED
+            </span>
+            <p class="font-medium text-ink dark:text-darkInk">Links Unlimited Inc.</p>
+            <p class="font-mono text-xs text-slateText dark:text-darkSlate mt-1" data-i18n="exp2Type">2024 · Cincinnati, OH</p>
           </div>
-          <div class="mt-6 pt-4 border-t border-subtleBorder dark:border-darkBorder font-mono text-[11px] text-slateText dark:text-darkSlate">
-            HTML · CSS · JavaScript · UI Systems
+          <div class="flex-1">
+            <h3 class="text-lg font-medium text-ink dark:text-darkInk" data-i18n="exp2Role">Computer Science / IT Intern</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slateText dark:text-darkSlate" data-i18n="exp2Desc">
+              Developed and tested internal tools, built and rebuilt SQL and C# reports, maintained databases, LAN infrastructure, and IT documentation.
+            </p>
           </div>
         </div>
 
-        <div class="rounded-xl border border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard p-7 flex flex-col justify-between transition-colors">
-          <div>
-            <span class="font-mono text-xs text-goldAccent dark:text-darkGold">03</span>
-            <h3 class="mt-3 text-lg font-medium text-ink dark:text-darkInk" data-i18n="pillar3Title">
-              Anything!
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-slateText dark:text-darkSlate" data-i18n="pillar3Desc">
-              From creating websites to apps, games and tools, I enjoy creating anything I have the passion for.
-            </p>
+        <div class="cascade-item p-6 sm:p-8 flex flex-col md:flex-row md:items-start gap-4 md:gap-10" style="--cascade-delay: 240ms">
+          <div class="md:w-56 shrink-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-[11px] text-slateText dark:text-darkSlate" data-i18n="exp3Badge">
+                EDUCATION
+              </span>
+              <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-[11px] text-goldAccent dark:text-darkGold" data-i18n="exp3Period">
+                ONGOING
+              </span>
+            </div>
+            <p class="font-medium text-ink dark:text-darkInk">Purdue University, WL</p>
+            <p class="font-mono text-xs text-slateText dark:text-darkSlate mt-1" data-i18n="exp3Type">Dual Major</p>
           </div>
-          <div class="mt-6 pt-4 border-t border-subtleBorder dark:border-darkBorder font-mono text-[11px] text-slateText dark:text-darkSlate">
-            Java · React · Vue · API · C#
+          <div class="flex-1">
+            <h3 class="text-lg font-medium text-ink dark:text-darkInk" data-i18n="exp3Role">Web Development &amp; Design + German</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slateText dark:text-darkSlate" data-i18n="exp3Desc">
+              Coursework spanning front-end web design, software engineering (Java, Python, SQL, C#), and German language and culture.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <section id="work" class="border-b border-subtleBorder dark:border-darkBorder py-20 sm:py-24">
-      <div class="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="cascade-item mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4" style="--cascade-delay: 0ms">
         <div>
           <p class="font-mono text-xs uppercase tracking-widest text-goldAccent dark:text-darkGold mb-3" data-i18n="workPrompt">
             i made this —
           </p>
           <h2 class="font-serif text-3xl sm:text-4xl text-ink dark:text-darkInk" data-i18n="workTitle">
-            Selected Work &amp; Case Studies
+            Selected Work &amp; Projects
           </h2>
-          <p class="mt-2 text-sm text-slateText dark:text-darkSlate max-w-xl" data-i18n="workSubtitle">
-            Project documentation is currently being curated. Each slot below is structured around the core questions of my design process and can be previewed or edited directly.
-          </p>
         </div>
-
-        <button
-          type="button"
-          onclick="resetAllPlaceholders()"
-          id="resetBtn"
-          class="hidden self-start sm:self-end rounded-lg border border-subtleBorder bg-white px-3.5 py-2 font-mono text-xs text-slateText hover:text-ink hover:border-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkSlate dark:hover:text-darkInk dark:hover:border-darkSlate transition-colors"
-        >
-          Reset Placeholders
-        </button>
       </div>
 
       <div id="projectsGrid" class="grid grid-cols-1 gap-6">
@@ -231,7 +264,7 @@
     </section>
 
     <footer id="contact" class="py-20 sm:py-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-10">
+      <div class="cascade-item flex flex-col md:flex-row md:items-end justify-between gap-10" style="--cascade-delay: 60ms">
         <div class="max-w-xl">
           <p class="font-mono text-xs uppercase tracking-widest text-goldAccent dark:text-darkGold mb-3" data-i18n="footerPrompt">
             want to see more? —
@@ -240,7 +273,7 @@
             Thanks for stopping by. Let’s start a conversation.
           </h2>
           <p class="text-sm sm:text-base leading-relaxed text-slateText dark:text-darkSlate" data-i18n="footerBody">
-            Whether you want to talk about websites, or German culture and literature, or even gaming, feel free to reach out.
+            Want to talk? Feel free to reach out!
           </p>
         </div>
 
@@ -255,12 +288,18 @@
             </button>
             <a
               href="https://linkedin.com/in/nmursch"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
               class="rounded-lg border border-subtleBorder bg-white px-4 py-2.5 text-sm font-medium text-ink hover:border-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkInk dark:hover:border-darkSlate transition-colors"
             >
               LinkedIn ↗
             </a>
             <a
               href="https://github.com/saschakovac"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
               class="rounded-lg border border-subtleBorder bg-white px-4 py-2.5 text-sm font-medium text-ink hover:border-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkInk dark:hover:border-darkSlate transition-colors"
             >
               GitHub ↗
@@ -278,90 +317,6 @@
     </footer>
   </main>
 
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 dark:bg-black/70 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-start justify-between border-b border-subtleBorder dark:border-darkBorder pb-4">
-        <div>
-          <span id="modalIndex" class="font-mono text-xs text-goldAccent dark:text-darkGold">PROJECT 01</span>
-          <h3 id="modalTitle" class="font-serif text-2xl text-ink dark:text-darkInk mt-1">Case Study Structure</h3>
-        </div>
-        <button type="button" onclick="closeModal()" class="rounded-lg p-2 text-slateText hover:bg-subtleBorder/50 hover:text-ink dark:text-darkSlate dark:hover:bg-darkBorder/50 dark:hover:text-darkInk transition-colors" aria-label="Close modal">
-          ✕
-        </button>
-      </div>
-
-      <div class="mt-4 flex gap-2 border-b border-subtleBorder dark:border-darkBorder pb-4">
-        <button type="button" id="tabPreview" onclick="switchModalTab('preview')" class="rounded-md bg-ink px-3 py-1.5 font-mono text-xs text-paper dark:bg-darkInk dark:text-darkPaper">
-          Case Study Template
-        </button>
-        <button type="button" id="tabEdit" onclick="switchModalTab('edit')" class="rounded-md border border-subtleBorder bg-white px-3 py-1.5 font-mono text-xs text-slateText hover:text-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkSlate dark:hover:text-darkInk">
-          Fill / Edit Slot
-        </button>
-      </div>
-
-      <div id="modalPreviewPane" class="mt-6 space-y-5 text-sm">
-        <div class="rounded-xl border border-dashed border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard p-5">
-          <p class="font-mono text-xs text-goldAccent dark:text-darkGold uppercase mb-1">01 · What &amp; Why (Problem Space)</p>
-          <p id="prevWhatWhy" class="text-slateText dark:text-darkSlate leading-relaxed"></p>
-        </div>
-
-        <div class="rounded-xl border border-dashed border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard p-5">
-          <p class="font-mono text-xs text-goldAccent dark:text-darkGold uppercase mb-1">02 · How (Research, Sketches &amp; Prototypes)</p>
-          <p id="prevHow" class="text-slateText dark:text-darkSlate leading-relaxed"></p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="rounded-xl border border-dashed border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard p-5">
-            <p class="font-mono text-xs text-goldAccent dark:text-darkGold uppercase mb-1">03 · With Whom (Role &amp; Team)</p>
-            <p id="prevWith" class="text-slateText dark:text-darkSlate leading-relaxed"></p>
-          </div>
-          <div class="rounded-xl border border-dashed border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard p-5">
-            <p class="font-mono text-xs text-goldAccent dark:text-darkGold uppercase mb-1">04 · When &amp; Where (Context)</p>
-            <p id="prevWhenWhere" class="text-slateText dark:text-darkSlate leading-relaxed"></p>
-          </div>
-        </div>
-      </div>
-
-      <form id="modalEditPane" onsubmit="saveProjectSlot(event)" class="mt-6 hidden space-y-4 text-sm">
-        <div>
-          <label class="block font-mono text-xs text-slateText dark:text-darkSlate mb-1">Project Title</label>
-          <input type="text" id="editTitle" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none dark:border-darkBorder dark:bg-darkCard dark:text-darkInk dark:focus:border-darkGold" />
-        </div>
-        <div>
-          <label class="block font-mono text-xs text-slateText dark:text-darkSlate mb-1">Tag / Category</label>
-          <input type="text" id="editTag" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none dark:border-darkBorder dark:bg-darkCard dark:text-darkInk dark:focus:border-darkGold" />
-        </div>
-        <div>
-          <label class="block font-mono text-xs text-slateText dark:text-darkSlate mb-1">What &amp; Why (Problem Space &amp; Motivation)</label>
-          <textarea id="editWhatWhy" rows="2" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none dark:border-darkBorder dark:bg-darkCard dark:text-darkInk dark:focus:border-darkGold"></textarea>
-        </div>
-        <div>
-          <label class="block font-mono text-xs text-slateText dark:text-darkSlate mb-1">How (Inquiry, Low-Fi Prototypes &amp; Testing)</label>
-          <textarea id="editHow" rows="2" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none dark:border-darkBorder dark:bg-darkCard dark:text-darkInk dark:focus:border-darkGold"></textarea>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block font-mono text-xs text-slateText dark:text-darkSlate mb-1">With Whom (Individual or Team Role)</label>
-            <input type="text" id="editWith" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none dark:border-darkBorder dark:bg-darkCard dark:text-darkInk dark:focus:border-darkGold" />
-          </div>
-          <div>
-            <label class="block font-mono text-xs text-slateText dark:text-darkSlate mb-1">When &amp; Where</label>
-            <input type="text" id="editWhenWhere" required class="w-full rounded-lg border border-subtleBorder bg-white px-3.5 py-2 text-ink focus:border-ink focus:outline-none dark:border-darkBorder dark:bg-darkCard dark:text-darkInk dark:focus:border-darkGold" />
-          </div>
-        </div>
-
-        <div class="flex justify-end gap-3 pt-3 border-t border-subtleBorder dark:border-darkBorder">
-          <button type="button" onclick="switchModalTab('preview')" class="rounded-lg border border-subtleBorder bg-white px-4 py-2 text-xs font-mono text-slateText hover:text-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkSlate dark:hover:text-darkInk">
-            Cancel
-          </button>
-          <button type="submit" class="rounded-lg bg-ink px-4 py-2 text-xs font-mono text-paper hover:bg-ink/85 dark:bg-darkInk dark:text-darkPaper dark:hover:bg-darkInk/85">
-            Save to Slot
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
     function toggleTheme() {
       const root = document.documentElement;
@@ -372,70 +327,102 @@
     const translations = {
       en: {
         navAbout: 'About',
-        navApproach: 'Approach',
+        navExperience: 'Experience',
         navWork: 'Work',
         navContact: 'Contact',
         heroPrompt: 'hello, i am —',
-        heroHeadline: 'Nathan Mursch, a dual major student at Purdue University studying <span class="italic">web development & design</span> and <span class="italic">german</span>.',
-        heroBio1: 'I’m pursuing a dual major in <strong class="font-medium text-ink dark:text-darkInk">Web Development &amp; Design</strong> and <strong class="font-medium text-ink dark:text-darkInk">German</strong>. Studying both interface systems and human language has shaped how I look at design: good software, much like good translation, removes unnecessary friction so people can focus on what they actually came to do.',
-        heroBio2: 'I care about optimisation over clutter, intentional structure, and paying close attention to how everyday tools shape the way we think.',
+        heroHeadline: 'Nathan Mursch, a dual major student at Purdue University studying <span class="italic">web development &amp; design</span> and <span class="italic">german</span>.',
+        heroBio1: 'Hi, I\'m Nathan! I’m pursuing a dual major in <strong class="font-medium text-ink dark:text-darkInk">Web Development &amp; Design</strong> and <strong class="font-medium text-ink dark:text-darkInk">German</strong>. I have passion for anything and everything to do with computers; I love building real world solutions to any minute problems I find.',
+        heroBio2: 'With multiple personal projects and a completed internship @ Links Unlimited Inc., I have tangible experience in the field and want to find new ways to improve myself and the world!',
+        heroBio3: 'Though I am a web development and design major, I have lots of experience with more software engineering and programming languages, including Java, Python, SQL, C#, and more. I am always looking to learn new skills and improve my existing ones.',
         metaEduLabel: 'EDUCATION',
-        metaMajorLabel: 'DISCIPLINES',
-        metaMajorVal: 'Web Dev &amp; Design + German',
+        metaMajorLabel: 'SKILLS',
+        metaMajorVal: 'Full Stack, Java, Python, SQL, C#...',
         metaFocusLabel: 'CURRENTLY',
         metaFocusVal: 'Intern @ McLaren Automotive',
-        approachPrompt: 'this is what i enjoy making —',
-        approachTitle: 'Structured systems with a human perspective.',
-        pillar1Title: 'Human-Centered Websites',
-        pillar1Desc: 'Observing real workflows, identifying inefficient designs and reworking them into clear improvements for all users.',
-        pillar2Title: 'Clean Front-End Web',
-        pillar2Desc: 'Building responsive, accessible interfaces with semantic structure and restrained visual hierarchy—where every element on the screen earns its place.',
-        pillar3Title: 'Anything!',
-        pillar3Desc: 'From creating websites to apps, games and tools, I enjoy creating anything I have the passion for.',
+        expPrompt: 'where i\'ve worked —',
+        expTitle: 'Experience &amp; Education',
+        expSectionTag: '01 / EXPERIENCE',
+        exp1Period: 'ONGOING',
+        exp1Type: 'Internship',
+        exp1Role: 'Software / Web Development Intern',
+        exp1Desc: 'Supporting web and software development initiatives, building internal tools, and collaborating with engineering teams to streamline workflows and digital systems.',
+        exp2Period: 'COMPLETED',
+        exp2Type: '2024 · Cincinnati, OH',
+        exp2Role: 'Computer Science / IT Intern',
+        exp2Desc: 'Developed and tested internal tools, built and rebuilt SQL and C# reports, maintained databases, LAN infrastructure, and IT documentation.',
+        exp3Badge: 'EDUCATION',
+        exp3Period: 'ONGOING',
+        exp3Type: 'Dual Major',
+        exp3Role: 'Web Development &amp; Design + German',
+        exp3Desc: 'Coursework spanning front-end web design, software engineering (Java, Python, SQL, C#), and German language and culture.',
         workPrompt: 'i made this —',
-        workTitle: 'Selected Work &amp; Case Studies',
-        workSubtitle: 'Project documentation is currently being curated. Each slot below is structured around the core questions of my design process and can be previewed or edited directly.',
+        workTitle: 'Selected Work &amp; Projects',
+        projPrefix: 'PROJECT',
+        projWhatWhyLabel: 'WHAT &amp; WHY',
+        projHowLabel: 'HOW',
+        projFocusLabel: 'FOCUS',
+        projWithWhomLabel: 'WITH WHOM',
+        projWhenWhereLabel: 'WHEN &amp; WHERE',
         footerPrompt: 'want to see more? —',
         footerTitle: 'Thanks for stopping by. Let’s start a conversation.',
-        footerBody: 'Whether you want to talk about websites, or German culture and literature, or even gaming, feel free to reach out.',
+        footerBody: 'Want to talk? Feel free to reach out!',
         backToTop: 'good bye ↑',
+        copiedToast: 'Copied nmursch@purdue.edu to clipboard',
       },
       de: {
         navAbout: 'Über mich',
-        navApproach: 'Ansatz',
+        navExperience: 'Erfahrung',
         navWork: 'Projekte',
         navContact: 'Kontakt',
         heroPrompt: 'hallo, ich bin —',
         heroHeadline: 'Nathan Mursch, ein Doppelstudent an der Purdue University in <span class="italic">Web Development &amp; Design</span> und <span class="italic">Germanistik</span>.',
-        heroBio1: 'Ich absolviere ein Doppelstudium in <strong class="font-medium text-ink dark:text-darkInk">Web Development &amp; Design</strong> und <strong class="font-medium text-ink dark:text-darkInk">Germanistik</strong>. Die Beschäftigung mit digitalen Systemen und menschlicher Sprache prägt meinen Blick auf Gestaltung: Gute Software beseitigt – genau wie eine gute Übersetzung – unnötige Reibung, damit sich Menschen auf das Wesentliche konzentrieren können.',
-        heroBio2: 'Mir geht es um Optimierung statt Überfluss, durchdachte Struktur und einen genauen Blick dafür, wie alltägliche Werkzeuge unsere Denkweise prägen.',
+        heroBio1: 'Hi, ich bin Nathan! Ich absolviere ein Doppelstudium in <strong class="font-medium text-ink dark:text-darkInk">Web Development &amp; Design</strong> und <strong class="font-medium text-ink dark:text-darkInk">Germanistik</strong>. Ich begeistere mich für alles rund um Computer und entwickle gerne praxisnahe Lösungen für alltägliche Probleme.',
+        heroBio2: 'Mit mehreren eigenen Projekten und einem abgeschlossenen Praktikum bei Links Unlimited Inc. bringe ich praktische Erfahrung mit und suche ständig nach neuen Wegen, mich weiterzuentwickeln und einen positiven Beitrag zu leisten.',
+        heroBio3: 'Obwohl mein Hauptfach Web Development &amp; Design ist, habe ich umfangreiche Erfahrung in Softwareentwicklung und Programmiersprachen wie Java, Python, SQL, C# und mehr. Ich lerne immer gerne neue Fähigkeiten dazu und vertiefe mein bestehendes Wissen.',
         metaEduLabel: 'AUSBILDUNG',
-        metaMajorLabel: 'STUDIENFÄCHER',
-        metaMajorVal: 'Web Dev &amp; Design + Germanistik',
+        metaMajorLabel: 'SKILLS',
+        metaMajorVal: 'Full Stack, Java, Python, SQL, C#...',
         metaFocusLabel: 'AKTUELL',
         metaFocusVal: 'Praktikant @ McLaren Automotive',
-        approachPrompt: 'was ich gerne gestalte —',
-        approachTitle: 'Strukturierte Systeme mit menschlicher Perspektive.',
-        pillar1Title: 'Nutzerzentrierte Websites',
-        pillar1Desc: 'Reale Arbeitsabläufe beobachten, ineffiziente Designs erkennen und sie zu klaren Verbesserungen für alle Nutzer umgestalten.',
-        pillar2Title: 'Klares Front-End Web',
-        pillar2Desc: 'Responsive, barrierefreie Weboberflächen mit semantischer Struktur und ruhiger visueller Hierarchie – bei denen jedes Element auf dem Bildschirm seinen Platz verdient.',
-        pillar3Title: 'Alles Mögliche!',
-        pillar3Desc: 'Von Websites über Apps bis hin zu Spielen und Tools – ich entwickle gerne alles, wofür ich Leidenschaft habe.',
+        expPrompt: 'wo ich gearbeitet habe —',
+        expTitle: 'Erfahrung &amp; Ausbildung',
+        expSectionTag: '01 / ERFAHRUNG',
+        exp1Period: 'LAUFEND',
+        exp1Type: 'Praktikum',
+        exp1Role: 'Praktikant Software- / Webentwicklung',
+        exp1Desc: 'Unterstützung bei Web- und Softwareentwicklungsprojekten, Entwicklung interner Tools sowie Zusammenarbeit mit Engineering-Teams zur Optimierung digitaler Systeme und Abläufe.',
+        exp2Period: 'ABGESCHLOSSEN',
+        exp2Type: '2024 · Cincinnati, OH',
+        exp2Role: 'Informatik- / IT-Praktikant',
+        exp2Desc: 'Entwickelte und testete interne Tools, erstellte und überarbeitete SQL- und C#-Berichte und betreute Datenbanken, LAN-Infrastruktur sowie IT-Dokumentation.',
+        exp3Badge: 'AUSBILDUNG',
+        exp3Period: 'LAUFEND',
+        exp3Type: 'Doppelstudium',
+        exp3Role: 'Web Development &amp; Design + Germanistik',
+        exp3Desc: 'Studium mit Schwerpunkten auf Front-End-Webdesign, Softwareentwicklung (Java, Python, SQL, C#) sowie deutscher Sprache und Kultur.',
         workPrompt: 'das habe ich gemacht —',
-        workTitle: 'Ausgewählte Arbeiten &amp; Fallstudien',
-        workSubtitle: 'Die Projektdokumentationen werden aktuell zusammengestellt. Jeder Platzhalter folgt den Leitfragen meines Designprozesses und kann direkt angesehen oder bearbeitet werden.',
+        workTitle: 'Ausgewählte Arbeiten &amp; Projekte',
+        projPrefix: 'PROJEKT',
+        projWhatWhyLabel: 'WAS &amp; WARUM',
+        projHowLabel: 'WIE',
+        projFocusLabel: 'FOKUS',
+        projWithWhomLabel: 'MIT WEM',
+        projWhenWhereLabel: 'WANN &amp; WO',
         footerPrompt: 'lust auf mehr? —',
         footerTitle: 'Danke fürs Vorbeischauen. Kommen wir ins Gespräch.',
-        footerBody: 'Ob über Websites, deutsche Kultur und Literatur oder auch über Gaming – schreib mir gerne eine Nachricht.',
+        footerBody: 'Lust auf ein Gespräch? Schreib mir gerne!',
         backToTop: 'auf wiedersehen ↑',
+        copiedToast: 'nmursch@purdue.edu in die Zwischenablage kopiert',
       }
     };
 
     let currentLang = 'en';
 
     function setLanguage(lang) {
+      if (!translations[lang]) return;
       currentLang = lang;
+      localStorage.setItem('nathan_portfolio_lang', lang);
       const dict = translations[lang];
       document.documentElement.lang = lang;
 
@@ -448,207 +435,276 @@
 
       const btnEn = document.getElementById('btnEn');
       const btnDe = document.getElementById('btnDe');
+      const langSlider = document.getElementById('langSlider');
 
       if (lang === 'en') {
-        btnEn.className = 'rounded px-2 py-1 font-medium bg-ink text-paper dark:bg-darkInk dark:text-darkPaper transition-colors';
-        btnDe.className = 'rounded px-2 py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors';
+        langSlider.style.transform = 'translateX(0%)';
+        btnEn.className = 'relative z-10 rounded px-2 py-1 font-medium text-paper dark:text-darkPaper transition-colors duration-200';
+        btnDe.className = 'relative z-10 rounded px-2 py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors duration-200';
       } else {
-        btnDe.className = 'rounded px-2 py-1 font-medium bg-ink text-paper dark:bg-darkInk dark:text-darkPaper transition-colors';
-        btnEn.className = 'rounded px-2 py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors';
+        langSlider.style.transform = 'translateX(100%)';
+        btnDe.className = 'relative z-10 rounded px-2 py-1 font-medium text-paper dark:text-darkPaper transition-colors duration-200';
+        btnEn.className = 'relative z-10 rounded px-2 py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors duration-200';
       }
+
+      buildHeroWordCascade();
+      renderProjects();
     }
 
-    const defaultProjects = [
+    // Edit project entries directly in this array to update the portfolio.
+    const projects = [
       {
         id: 1,
         number: '01',
-        status: 'PLACEHOLDER · READY FOR CASE STUDY',
-        title: 'Project 01 — Coming Soon',
-        tag: 'Placeholder',
-        whatWhy: '[Placeholder]',
-        how: '[Placeholder]',
-        withWhom: '[Placeholder]',
-        whenWhere: '[Placeholder]'
+        en: {
+          status: 'SHIPPED · PYTHON &amp; DATA PIPELINE',
+          title: 'CS2 Opponent Scouting Pipeline',
+          tag: 'Data Pipeline · Python · Game Analytics',
+          whatWhy: 'Automated opponent scouting for ESEA League and FACEIT matches—pulling match histories, building map veto plans, and parsing game replays to surface CT setups, T-side defaults, and pistol tendencies.',
+          how: 'Built in Python with awpy, demoparser2, Polars, and the FACEIT Data API v4, generating 2D radar scouting boards (matplotlib) and formatted DOCX/Markdown IGL reports.',
+          withWhom: 'Individual · Built for competitive team prep',
+          whenWhere: 'Dec 2026 · Personal Project'
+        },
+        de: {
+          status: 'VERÖFFENTLICHT · PYTHON &amp; DATEN-PIPELINE',
+          title: 'CS2-Gegner-Scouting-Pipeline',
+          tag: 'Daten-Pipeline · Python · Game Analytics',
+          whatWhy: 'Automatisiertes Gegner-Scouting für ESEA-League- und FACEIT-Matches – ruft Match-Verläufe ab, erstellt Map-Veto-Pläne und analysiert Replays auf CT-Setups, T-Defaults und Pistol-Tendenzen.',
+          how: 'Entwickelt in Python mit awpy, demoparser2, Polars und der FACEIT Data API v4 zur Erstellung von 2D-Radar-Scouting-Boards (matplotlib) sowie formatierten DOCX-/Markdown-IGL-Berichten.',
+          withWhom: 'Einzelprojekt · Für Team-Vorbereitung entwickelt',
+          whenWhere: 'Dez. 2026 · Eigenprojekt'
+        }
       },
       {
         id: 2,
         number: '02',
-        status: 'PLACEHOLDER · READY FOR CASE STUDY',
-        title: 'Project 02 — Coming Soon',
-        tag: 'Placeholder',
-        whatWhy: '[Placeholder]',
-        how: '[Placeholder]',
-        withWhom: '[Placeholder]',
-        whenWhere: '[Placeholder]'
+        url: 'https://github.com/saschakovac/kaiwai',
+        urlLabel: 'GitHub ↗',
+        en: {
+          status: 'SHIPPED · FULL-STACK WEB APP',
+          title: 'KaiWai — Date Planner &amp; Calendar Sync',
+          tag: 'React · Cloudflare Workers · D1',
+          whatWhy: 'A cute little full-stack web app I made to schedule dates with my boyfriend; complete with live .ics calendar feed subscriptions and instant mobile notifications.',
+          how: 'React + Vite frontend hosted on GitHub Pages, backed by a PIN-gated Cloudflare Worker API, D1 SQLite database, RFC-5545 .ics generation, and VAPID Web Push notifications.',
+          withWhom: 'Individual · Solo full-stack build',
+          whenWhere: 'Dec 2026 · Personal Project'
+        },
+        de: {
+          status: 'VERÖFFENTLICHT · FULL-STACK-WEB-APP',
+          title: 'KaiWai — Date-Planer &amp; Kalender-Sync',
+          tag: 'React · Cloudflare Workers · D1',
+          whatWhy: 'Eine kleine Full-Stack-Web-App, die ich gebaut habe, um Dates mit meinem Freund zu planen – inklusive abonnierbarem .ics-Kalender-Feed und sofortigen Push-Benachrichtigungen.',
+          how: 'React + Vite Frontend auf GitHub Pages, verbunden mit einer PIN-geschützten Cloudflare-Worker-API, D1-SQLite-Datenbank, RFC-5545-.ics-Generierung und VAPID-Web-Push.',
+          withWhom: 'Einzelprojekt · Full-Stack-Eigenentwicklung',
+          whenWhere: 'Dez. 2026 · Eigenprojekt'
+        }
       },
       {
         id: 3,
         number: '03',
-        status: 'PLACEHOLDER · READY FOR CASE STUDY',
-        title: 'Project 03 — Coming Soon',
-        tag: 'Placeholder',
-        whatWhy: '[Placeholder]',
-        how: '[Placeholder]',
-        withWhom: '[Placeholder]',
-        whenWhere: '[Placeholder]'
+        url: 'https://github.com/saschakovac/Pyfaceitcs2',
+        urlLabel: 'GitHub ↗',
+        en: {
+          status: 'SHIPPED · PYTHON LIBRARY &amp; DISCORD BOT',
+          title: 'Pyfaceitcs2 &amp; ESEA Match Discord Bot',
+          tag: 'Python · FACEIT API · Discord Bot',
+          whatWhy: 'Rebuilt the pyfaceit library for CS2 to power a custom Discord bot that fetches FACEIT stats, sends automated channel notifications for upcoming ESEA matches, and posts match reports afterward.',
+          how: 'Updated the Python API wrapper for CS2 FACEIT endpoints (Pyfaceitcs2) and integrated it into a Discord bot for scheduled match alerts and automated post-match reporting.',
+          withWhom: 'Individual · Built for team Discord operations',
+          whenWhere: 'Aug 2025 · Personal Project'
+        },
+        de: {
+          status: 'VERÖFFENTLICHT · PYTHON-BIBLIOTHEK &amp; DISCORD-BOT',
+          title: 'Pyfaceitcs2 &amp; ESEA-Match-Discord-Bot',
+          tag: 'Python · FACEIT API · Discord-Bot',
+          whatWhy: 'Neuaufbau der pyfaceit-Bibliothek für CS2 als Basis für einen eigenen Discord-Bot, der FACEIT-Statistiken abruft, bevorstehende ESEA-Matches ankündigt und anschließend Match-Berichte postet.',
+          how: 'Aktualisierung des Python-API-Wrappers für CS2-FACEIT-Endpunkte (Pyfaceitcs2) und Integration in einen Discord-Bot für geplante Match-Benachrichtigungen und automatische Nachberichte.',
+          withWhom: 'Einzelprojekt · Für Team-Discord-Abläufe entwickelt',
+          whenWhere: 'Aug. 2025 · Eigenprojekt'
+        }
       }
     ];
 
-    let projects = JSON.parse(localStorage.getItem('nathan_portfolio_slots')) || JSON.parse(JSON.stringify(defaultProjects));
-    let activeProjectIndex = 0;
-
     function renderProjects() {
       const grid = document.getElementById('projectsGrid');
-      const isModified = JSON.stringify(projects) !== JSON.stringify(defaultProjects);
-      const resetBtn = document.getElementById('resetBtn');
-      if (isModified) {
-        resetBtn.classList.remove('hidden');
-      } else {
-        resetBtn.classList.add('hidden');
-      }
+      const dict = translations[currentLang];
 
-      grid.innerHTML = projects.map((proj, idx) => `
-        <article class="group rounded-2xl border border-dashed border-subtleBorder bg-white/70 hover:bg-white hover:border-ink/40 dark:border-darkBorder dark:bg-darkCard/70 dark:hover:bg-darkCard dark:hover:border-darkSlate/40 p-6 sm:p-8 transition-all">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-subtleBorder dark:border-darkBorder pb-5">
-            <div>
-              <div class="flex items-center gap-3 mb-2">
-                <span class="font-mono text-xs text-goldAccent dark:text-darkGold">PROJECT ${proj.number}</span>
-                <span class="rounded-full bg-paper border border-subtleBorder dark:bg-darkPaper dark:border-darkBorder px-2.5 py-0.5 font-mono text-[11px] text-slateText dark:text-darkSlate">
-                  ${proj.status}
-                </span>
+      grid.innerHTML = projects.map((proj, idx) => {
+        const copy = proj[currentLang] || proj.en;
+        const linkHtml = proj.url
+          ? `<a href="${proj.url}" target="_blank" rel="noopener noreferrer" data-magnetic class="self-start sm:self-center rounded-lg border border-subtleBorder bg-paper px-3.5 py-2 font-mono text-xs text-ink hover:border-ink dark:border-darkBorder dark:bg-darkPaper dark:text-darkInk dark:hover:border-darkSlate transition-colors">${proj.urlLabel || 'View ↗'}</a>`
+          : '';
+
+        return `
+          <article class="cascade-item group rounded-2xl border border-subtleBorder bg-white hover:border-ink/40 dark:border-darkBorder dark:bg-darkCard dark:hover:border-darkSlate/40 p-6 sm:p-8 transition-colors" style="--cascade-delay: ${(idx + 1) * 90}ms">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-subtleBorder dark:border-darkBorder pb-5">
+              <div>
+                <div class="flex flex-wrap items-center gap-3 mb-2">
+                  <span class="font-mono text-xs text-goldAccent dark:text-darkGold">${dict.projPrefix} ${proj.number}</span>
+                  <span class="rounded-full bg-paper border border-subtleBorder dark:bg-darkPaper dark:border-darkBorder px-2.5 py-0.5 font-mono text-[11px] text-slateText dark:text-darkSlate">
+                    ${copy.status}
+                  </span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-ink dark:text-darkInk">${copy.title}</h3>
               </div>
-              <h3 class="font-serif text-2xl sm:text-3xl text-ink dark:text-darkInk">${proj.title}</h3>
+              ${linkHtml}
             </div>
 
-            <div class="flex items-center gap-2 self-start sm:self-center">
-              <button
-                type="button"
-                onclick="openModal(${idx}, 'preview')"
-                class="rounded-lg border border-subtleBorder bg-paper px-3.5 py-2 font-mono text-xs text-ink hover:border-ink dark:border-darkBorder dark:bg-darkPaper dark:text-darkInk dark:hover:border-darkSlate transition-colors"
-              >
-                View Template
-              </button>
-              <button
-                type="button"
-                onclick="openModal(${idx}, 'edit')"
-                class="rounded-lg bg-ink px-3.5 py-2 font-mono text-xs text-paper hover:bg-ink/85 dark:bg-darkInk dark:text-darkPaper dark:hover:bg-darkInk/85 transition-colors"
-              >
-                + Add Content
-              </button>
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+              <div>
+                <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">${dict.projWhatWhyLabel}</span>
+                <p class="text-slateText dark:text-darkSlate leading-relaxed">${copy.whatWhy}</p>
+              </div>
+              <div>
+                <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">${dict.projHowLabel}</span>
+                <p class="text-slateText dark:text-darkSlate leading-relaxed">${copy.how}</p>
+              </div>
             </div>
-          </div>
 
-          <!-- Conversational Prompt Preview Strip -->
-          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-            <div>
-              <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">FOCUS</span>
-              <span class="text-slateText dark:text-darkSlate">${proj.tag}</span>
+            <div class="mt-5 pt-4 border-t border-subtleBorder dark:border-darkBorder grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <div>
+                <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">${dict.projFocusLabel}</span>
+                <span class="text-slateText dark:text-darkSlate">${copy.tag}</span>
+              </div>
+              <div>
+                <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">${dict.projWithWhomLabel}</span>
+                <span class="text-slateText dark:text-darkSlate">${copy.withWhom}</span>
+              </div>
+              <div>
+                <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">${dict.projWhenWhereLabel}</span>
+                <span class="text-slateText dark:text-darkSlate">${copy.whenWhere}</span>
+              </div>
             </div>
-            <div>
-              <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">WHAT &amp; WHY</span>
-              <span class="text-slateText dark:text-darkSlate line-clamp-2">${proj.whatWhy}</span>
-            </div>
-            <div>
-              <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">WITH WHOM</span>
-              <span class="text-slateText dark:text-darkSlate">${proj.withWhom}</span>
-            </div>
-            <div>
-              <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">WHEN &amp; WHERE</span>
-              <span class="text-slateText dark:text-darkSlate">${proj.whenWhere}</span>
-            </div>
-          </div>
-        </article>
-      `).join('');
+          </article>
+        `;
+      }).join('');
+
+      initMagneticButtons();
+      observeCascades();
     }
 
-    function openModal(index, tab = 'preview') {
-      activeProjectIndex = index;
-      const proj = projects[index];
+    function buildHeroWordCascade() {
+      const headline = document.getElementById('heroHeadline');
+      if (!headline || headline.querySelector('.cascade-word')) return;
 
-      document.getElementById('modalIndex').textContent = `PROJECT ${proj.number}`;
-      document.getElementById('modalTitle').textContent = proj.title;
+      let wordIndex = 0;
 
-      // Populate Preview
-      document.getElementById('prevWhatWhy').textContent = proj.whatWhy;
-      document.getElementById('prevHow').textContent = proj.how;
-      document.getElementById('prevWith').textContent = proj.withWhom;
-      document.getElementById('prevWhenWhere').textContent = proj.whenWhere;
-
-      // Populate Edit Form
-      document.getElementById('editTitle').value = proj.title;
-      document.getElementById('editTag').value = proj.tag;
-      document.getElementById('editWhatWhy').value = proj.whatWhy;
-      document.getElementById('editHow').value = proj.how;
-      document.getElementById('editWith').value = proj.withWhom;
-      document.getElementById('editWhenWhere').value = proj.whenWhere;
-
-      switchModalTab(tab);
-
-      const modal = document.getElementById('projectModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('projectModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function switchModalTab(tab) {
-      const previewPane = document.getElementById('modalPreviewPane');
-      const editPane = document.getElementById('modalEditPane');
-      const tabPreview = document.getElementById('tabPreview');
-      const tabEdit = document.getElementById('tabEdit');
-
-      if (tab === 'preview') {
-        previewPane.classList.remove('hidden');
-        editPane.classList.add('hidden');
-        tabPreview.className = 'rounded-md bg-ink px-3 py-1.5 font-mono text-xs text-paper dark:bg-darkInk dark:text-darkPaper';
-        tabEdit.className = 'rounded-md border border-subtleBorder bg-white px-3 py-1.5 font-mono text-xs text-slateText hover:text-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkSlate dark:hover:text-darkInk';
-      } else {
-        previewPane.classList.add('hidden');
-        editPane.classList.remove('hidden');
-        tabEdit.className = 'rounded-md bg-ink px-3 py-1.5 font-mono text-xs text-paper dark:bg-darkInk dark:text-darkPaper';
-        tabPreview.className = 'rounded-md border border-subtleBorder bg-white px-3 py-1.5 font-mono text-xs text-slateText hover:text-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkSlate dark:hover:text-darkInk';
-      }
-    }
-
-    function saveProjectSlot(event) {
-      event.preventDefault();
-      projects[activeProjectIndex] = {
-        ...projects[activeProjectIndex],
-        status: 'DRAFT CASE STUDY',
-        title: document.getElementById('editTitle').value.trim(),
-        tag: document.getElementById('editTag').value.trim(),
-        whatWhy: document.getElementById('editWhatWhy').value.trim(),
-        how: document.getElementById('editHow').value.trim(),
-        withWhom: document.getElementById('editWith').value.trim(),
-        whenWhere: document.getElementById('editWhenWhere').value.trim(),
+      const wrapTextNodes = (node) => {
+        const children = Array.from(node.childNodes);
+        children.forEach((child) => {
+          if (child.nodeType === Node.TEXT_NODE) {
+            const parts = child.textContent.split(/(\s+)/);
+            const frag = document.createDocumentFragment();
+            parts.forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                const span = document.createElement('span');
+                span.className = 'cascade-word is-visible';
+                span.style.setProperty('--cascade-delay', `${90 + wordIndex * 32}ms`);
+                span.textContent = part;
+                frag.appendChild(span);
+                wordIndex += 1;
+              }
+            });
+            child.replaceWith(frag);
+          } else if (child.nodeType === Node.ELEMENT_NODE) {
+            wrapTextNodes(child);
+          }
+        });
       };
 
-      localStorage.setItem('nathan_portfolio_slots', JSON.stringify(projects));
-      renderProjects();
-      closeModal();
-      showToast('Project placeholder updated');
+      wrapTextNodes(headline);
     }
 
-    function resetAllPlaceholders() {
-      projects = JSON.parse(JSON.stringify(defaultProjects));
-      localStorage.removeItem('nathan_portfolio_slots');
-      renderProjects();
-      showToast('Placeholders reset to default');
+    let cascadeObserver = null;
+
+    function observeCascades() {
+      const items = document.querySelectorAll('.cascade-item:not(.is-visible)');
+      if (!items.length) return;
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      if (!cascadeObserver) {
+        cascadeObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                cascadeObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
+        );
+      }
+
+      items.forEach((el) => cascadeObserver.observe(el));
     }
 
-    function copyEmail() {
+    function initMagneticButtons() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+      document.querySelectorAll('button:not(header button), [data-magnetic]').forEach((el) => {
+        if (el.dataset.magneticBound === '1') return;
+        el.dataset.magneticBound = '1';
+
+        const strength = parseFloat(el.dataset.magneticStrength || '0.32');
+        const maxPull = parseFloat(el.dataset.magneticMax || '8');
+        let tx = 0;
+        let ty = 0;
+
+        el.style.willChange = 'transform';
+
+        const applyTransform = (x, y, easing) => {
+          tx = x;
+          ty = y;
+          el.style.transition = easing;
+          el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+        };
+
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2 - tx;
+          const cy = rect.top + rect.height / 2 - ty;
+          const dx = Math.max(-maxPull, Math.min(maxPull, (e.clientX - cx) * strength));
+          const dy = Math.max(-maxPull, Math.min(maxPull, (e.clientY - cy) * strength));
+          applyTransform(dx, dy, 'transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1), color 150ms ease, background-color 150ms ease, border-color 150ms ease');
+        });
+
+        const reset = () => {
+          applyTransform(0, 0, 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms ease, background-color 150ms ease, border-color 150ms ease');
+        };
+
+        el.addEventListener('mouseleave', reset);
+        el.addEventListener('blur', reset);
+      });
+    }
+
+    let toastTimer = null;
+
+    async function copyEmail() {
       const email = 'nmursch@purdue.edu';
-      const tempInput = document.createElement('input');
-      tempInput.value = email;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast('Copied nmursch@purdue.edu to clipboard');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          throw new Error('Clipboard API unavailable');
+        }
+      } catch {
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+      showToast(translations[currentLang].copiedToast);
     }
 
     function showToast(msg) {
@@ -656,20 +712,20 @@
       document.getElementById('toastMessage').textContent = msg;
       toast.classList.remove('hidden');
       toast.classList.add('flex');
-      setTimeout(() => {
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
       }, 2800);
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-    document.getElementById('projectModal').addEventListener('click', (e) => {
-      if (e.target.id === 'projectModal') closeModal();
-    });
-
-    renderProjects();
+    const savedLang = localStorage.getItem('nathan_portfolio_lang');
+    if (savedLang && translations[savedLang]) {
+      setLanguage(savedLang);
+    } else {
+      buildHeroWordCascade();
+      renderProjects();
+    }
   </script>
 </body>
 </html>
