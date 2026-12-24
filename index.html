@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-GB" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,10 +7,18 @@
   <title>Nathan Mursch - Portfolio</title>
   <script>
     (function () {
-      const savedTheme = localStorage.getItem('nathan_portfolio_theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.classList.add('dark');
+      const root = document.documentElement;
+      root.classList.add('js-ready');
+      try {
+        const savedTheme = localStorage.getItem('nathan_portfolio_theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          root.classList.add('dark');
+        }
+      } catch (_) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.classList.add('dark');
+        }
       }
     })();
   </script>
@@ -29,7 +37,7 @@
             ink: '#18181B',
             slateText: '#52525B',
             subtleBorder: '#E4E4E7',
-            goldAccent: '#B48A3E',
+            goldAccent: '#8A651F',
             goldTint: '#F5EFE3',
             darkPaper: '#111113',
             darkCard: '#18181B',
@@ -49,6 +57,15 @@
     };
   </script>
   <style>
+    :focus-visible {
+      outline: 2px solid #8A651F;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    html.dark :focus-visible {
+      outline-color: #D4A853;
+    }
+
     @media (prefers-reduced-motion: no-preference) {
       @keyframes cascadeReveal {
         from {
@@ -63,8 +80,8 @@
         }
       }
 
-      .cascade-item,
-      .cascade-word {
+      .js-ready .cascade-item:not(.is-visible),
+      .js-ready .cascade-word:not(.is-visible) {
         opacity: 0;
       }
 
@@ -85,59 +102,95 @@
 </head>
 <body class="bg-paper text-ink dark:bg-darkPaper dark:text-darkInk font-sans antialiased selection:bg-goldTint selection:text-ink dark:selection:bg-darkGoldTint dark:selection:text-darkInk transition-colors duration-200">
 
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 rounded-lg border border-subtleBorder bg-ink px-4 py-3 text-sm text-paper dark:border-darkBorder dark:bg-darkCard dark:text-darkInk shadow-lg transition-all">
-    <span class="h-2 w-2 rounded-full bg-goldAccent dark:bg-darkGold"></span>
-    <span id="toastMessage">Copied to clipboard</span>
+  <a href="#about" class="fixed top-4 left-4 z-50 -translate-y-24 focus:translate-y-0 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper dark:bg-darkInk dark:text-darkPaper shadow-lg transition-transform duration-150" data-i18n="skipToContent">
+    Skip to content
+  </a>
+
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 translate-y-2 items-center gap-3 rounded-lg border border-subtleBorder bg-ink px-4 py-3 text-sm text-paper opacity-0 pointer-events-none dark:border-darkBorder dark:bg-darkCard dark:text-darkInk shadow-lg transition-all duration-200">
+    <span id="toastDot" class="h-2 w-2 rounded-full bg-goldAccent dark:bg-darkGold"></span>
+    <span id="toastMessage"></span>
   </div>
 
   <header class="sticky top-0 z-40 border-b border-subtleBorder bg-paper/90 dark:border-darkBorder dark:bg-darkPaper/90 backdrop-blur-md transition-colors duration-200">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-10">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-3.5 sm:px-10">
       <a href="#top" class="font-medium tracking-tight text-ink hover:text-goldAccent dark:text-darkInk dark:hover:text-darkGold transition-colors">
         Nathan Mursch
       </a>
 
-      <nav class="flex items-center gap-4 sm:gap-7 text-sm text-slateText dark:text-darkSlate">
-        <a href="#about" class="hidden sm:inline hover:text-ink dark:hover:text-darkInk transition-colors" data-i18n="navAbout">About</a>
-        <a href="#experience" class="hidden sm:inline hover:text-ink dark:hover:text-darkInk transition-colors" data-i18n="navExperience">Experience</a>
-        <a href="#work" class="hover:text-ink dark:hover:text-darkInk transition-colors" data-i18n="navWork">Work</a>
-        <a href="#contact" class="hover:text-ink dark:hover:text-darkInk transition-colors" data-i18n="navContact">Contact</a>
+      <nav aria-label="Primary" class="flex items-center gap-3 sm:gap-7 text-sm text-slateText dark:text-darkSlate">
+        <a href="#about" data-nav-link class="hidden sm:inline hover:text-ink dark:hover:text-darkInk aria-[current=location]:text-ink dark:aria-[current=location]:text-darkInk aria-[current=location]:font-medium transition-colors" data-i18n="navAbout">About</a>
+        <a href="#experience" data-nav-link class="hidden sm:inline hover:text-ink dark:hover:text-darkInk aria-[current=location]:text-ink dark:aria-[current=location]:text-darkInk aria-[current=location]:font-medium transition-colors" data-i18n="navExperience">Experience</a>
+        <a href="#work" data-nav-link class="hidden sm:inline hover:text-ink dark:hover:text-darkInk aria-[current=location]:text-ink dark:aria-[current=location]:text-darkInk aria-[current=location]:font-medium transition-colors" data-i18n="navWork">Work</a>
+        <a href="#contact" data-nav-link class="hidden sm:inline hover:text-ink dark:hover:text-darkInk aria-[current=location]:text-ink dark:aria-[current=location]:text-darkInk aria-[current=location]:font-medium transition-colors" data-i18n="navContact">Contact</a>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2.5">
           <button
             type="button"
             id="themeToggle"
             onclick="toggleTheme()"
+            data-magnetic
             aria-label="Toggle dark mode"
+            aria-pressed="false"
             title="Toggle theme"
-            class="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-md border border-subtleBorder bg-white text-slateText hover:text-ink hover:border-ink hover:scale-105 active:scale-90 dark:border-darkBorder dark:bg-darkCard dark:text-darkSlate dark:hover:text-darkInk dark:hover:border-darkSlate transition-all duration-200"
+            class="relative flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center overflow-hidden rounded-md border border-subtleBorder bg-white text-slateText hover:text-ink hover:border-ink hover:scale-105 active:scale-90 dark:border-darkBorder dark:bg-darkCard dark:text-darkSlate dark:hover:text-darkInk dark:hover:border-darkSlate transition-all duration-200"
           >
-            <svg id="iconSun" class="pointer-events-none absolute h-3.5 w-3.5 opacity-0 scale-50 -rotate-90 dark:opacity-100 dark:scale-100 dark:rotate-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg id="iconSun" class="pointer-events-none absolute h-4 w-4 opacity-0 scale-50 -rotate-90 dark:opacity-100 dark:scale-100 dark:rotate-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
             </svg>
-            <svg id="iconMoon" class="pointer-events-none absolute h-3.5 w-3.5 opacity-100 scale-100 rotate-0 dark:opacity-0 dark:scale-50 dark:rotate-90 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg id="iconMoon" class="pointer-events-none absolute h-4 w-4 opacity-100 scale-100 rotate-0 dark:opacity-0 dark:scale-50 dark:rotate-90 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
           </button>
 
-          <div class="relative grid grid-cols-2 items-center rounded-md border border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard p-0.5 font-mono text-xs" role="group" aria-label="Language toggle">
+          <div data-magnetic class="relative grid grid-cols-2 items-center rounded-md border border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard p-0.5 font-mono text-xs" role="group" aria-label="Language toggle">
             <span id="langSlider" aria-hidden="true" class="pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded bg-ink dark:bg-darkInk transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
-            <button type="button" id="btnEn" onclick="setLanguage('en')" class="relative z-10 rounded px-2 py-1 font-medium text-paper dark:text-darkPaper transition-colors duration-200">
+            <button type="button" id="btnEn" onclick="setLanguage('en')" aria-pressed="true" class="relative z-10 min-h-[36px] sm:min-h-[30px] rounded px-3 py-1.5 sm:px-2.5 sm:py-1 font-medium text-paper dark:text-darkPaper transition-colors duration-200">
               EN
             </button>
-            <button type="button" id="btnDe" onclick="setLanguage('de')" class="relative z-10 rounded px-2 py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors duration-200">
+            <button type="button" id="btnDe" onclick="setLanguage('de')" aria-pressed="false" class="relative z-10 min-h-[36px] sm:min-h-[30px] rounded px-3 py-1.5 sm:px-2.5 sm:py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors duration-200">
               DE
             </button>
           </div>
+
+          <button
+            type="button"
+            id="mobileMenuToggle"
+            onclick="toggleMobileMenu()"
+            data-magnetic
+            aria-expanded="false"
+            aria-controls="mobileNav"
+            aria-label="Open navigation menu"
+            class="flex sm:hidden h-10 w-10 items-center justify-center rounded-md border border-subtleBorder bg-white text-slateText hover:text-ink hover:border-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkSlate dark:hover:text-darkInk transition-colors"
+          >
+            <svg id="menuIconOpen" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg id="menuIconClose" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
       </nav>
     </div>
+
+    <nav id="mobileNav" aria-label="Mobile navigation" class="hidden sm:hidden border-t border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-6 py-3">
+      <div class="flex flex-col gap-1 text-sm text-slateText dark:text-darkSlate">
+        <a href="#about" data-nav-link onclick="closeMobileMenu()" class="rounded-md px-3 py-2.5 hover:bg-white hover:text-ink dark:hover:bg-darkCard dark:hover:text-darkInk aria-[current=location]:text-ink dark:aria-[current=location]:text-darkInk aria-[current=location]:font-medium transition-colors" data-i18n="navAbout">About</a>
+        <a href="#experience" data-nav-link onclick="closeMobileMenu()" class="rounded-md px-3 py-2.5 hover:bg-white hover:text-ink dark:hover:bg-darkCard dark:hover:text-darkInk aria-[current=location]:text-ink dark:aria-[current=location]:text-darkInk aria-[current=location]:font-medium transition-colors" data-i18n="navExperience">Experience</a>
+        <a href="#work" data-nav-link onclick="closeMobileMenu()" class="rounded-md px-3 py-2.5 hover:bg-white hover:text-ink dark:hover:bg-darkCard dark:hover:text-darkInk aria-[current=location]:text-ink dark:aria-[current=location]:text-darkInk aria-[current=location]:font-medium transition-colors" data-i18n="navWork">Work</a>
+        <a href="#contact" data-nav-link onclick="closeMobileMenu()" class="rounded-md px-3 py-2.5 hover:bg-white hover:text-ink dark:hover:bg-darkCard dark:hover:text-darkInk aria-[current=location]:text-ink dark:aria-[current=location]:text-darkInk aria-[current=location]:font-medium transition-colors" data-i18n="navContact">Contact</a>
+      </div>
+    </nav>
   </header>
 
   <main id="top" class="mx-auto max-w-5xl px-6 sm:px-10">
 
     <section id="about" class="border-b border-subtleBorder dark:border-darkBorder py-20 sm:py-28">
-      <div class="max-w-3xl">
+      <div class="max-w-2xl">
         <p class="cascade-item font-mono text-xs uppercase tracking-widest text-goldAccent dark:text-darkGold mb-5" style="--cascade-delay: 40ms" data-i18n="heroPrompt">
           hello, i am —
         </p>
@@ -153,25 +206,34 @@
         </p>
 
         <p class="cascade-item text-base sm:text-lg leading-relaxed text-slateText dark:text-darkSlate mb-6" style="--cascade-delay: 440ms" data-i18n="heroBio2">
-          With multiple personal projects and a completed internship @ Links Unlimited Inc., I have tangible experience in the field and want to find new ways to improve myself and the world!
+          Currently building <strong class="font-medium text-ink dark:text-darkInk">Mursch Web Solutions</strong>, with a completed internship at <strong class="font-medium text-ink dark:text-darkInk">Links Unlimited Inc.</strong> and multiple personal projects, I have tangible experience in the field and want to find new ways to improve myself and the world!
         </p>
 
-        <p class="cascade-item text-base sm:text-lg leading-relaxed text-slateText dark:text-darkSlate mb-10" style="--cascade-delay: 540ms" data-i18n="heroBio3">
+        <p class="cascade-item text-base sm:text-lg leading-relaxed text-slateText dark:text-darkSlate mb-8" style="--cascade-delay: 540ms" data-i18n="heroBio3">
           Though I am a web development and design major, I have lots of experience with more software engineering and programming languages, including Java, Python, SQL, C#, and more. I am always looking to learn new skills and improve my existing ones.
         </p>
 
+        <div class="cascade-item flex flex-wrap items-center gap-3 mb-10" style="--cascade-delay: 590ms">
+          <a href="#work" data-magnetic class="inline-flex items-center rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper hover:bg-ink/85 dark:bg-darkInk dark:text-darkPaper dark:hover:bg-darkInk/85 transition-colors" data-i18n="heroCtaWork">
+            View Selected Work
+          </a>
+          <a href="nmurschUpdatedCV.docx" download="nmurschUpdatedCV.docx" data-magnetic class="inline-flex items-center rounded-lg border border-subtleBorder bg-white px-4 py-2.5 text-sm font-medium text-ink hover:border-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkInk dark:hover:border-darkSlate transition-colors" data-i18n="heroCtaResume">
+            Download CV (.docx) ↓
+          </a>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-subtleBorder dark:border-darkBorder pt-6 font-mono text-xs text-slateText dark:text-darkSlate">
-          <div class="cascade-item" style="--cascade-delay: 620ms">
-            <span class="block text-ink/50 dark:text-darkInk/50 mb-1" data-i18n="metaEduLabel">EDUCATION</span>
+          <div class="cascade-item" style="--cascade-delay: 640ms">
+            <span class="block text-slateText dark:text-darkSlate mb-1" data-i18n="metaEduLabel">EDUCATION</span>
             <span class="text-ink dark:text-darkInk">Purdue University, WL</span>
           </div>
-          <div class="cascade-item" style="--cascade-delay: 690ms">
-            <span class="block text-ink/50 dark:text-darkInk/50 mb-1" data-i18n="metaMajorLabel">SKILLS</span>
+          <div class="cascade-item" style="--cascade-delay: 700ms">
+            <span class="block text-slateText dark:text-darkSlate mb-1" data-i18n="metaMajorLabel">SKILLS</span>
             <span class="text-ink dark:text-darkInk" data-i18n="metaMajorVal">Full Stack, Java, Python, SQL, C#...</span>
           </div>
           <div class="cascade-item" style="--cascade-delay: 760ms">
-            <span class="block text-ink/50 dark:text-darkInk/50 mb-1" data-i18n="metaFocusLabel">CURRENTLY</span>
-            <span class="text-ink dark:text-darkInk" data-i18n="metaFocusVal">Intern @ McLaren Automotive</span>
+            <span class="block text-slateText dark:text-darkSlate mb-1" data-i18n="metaFocusLabel">CURRENTLY</span>
+            <span class="text-ink dark:text-darkInk" data-i18n="metaFocusVal">Building Mursch Web Solutions</span>
           </div>
         </div>
       </div>
@@ -187,30 +249,30 @@
             Experience &amp; Education
           </h2>
         </div>
-        <p class="font-mono text-xs text-slateText dark:text-darkSlate" data-i18n="expSectionTag">01 / EXPERIENCE</p>
       </div>
 
       <!-- Edit experience entries directly below -->
       <div class="divide-y divide-subtleBorder dark:divide-darkBorder rounded-2xl border border-subtleBorder bg-white dark:border-darkBorder dark:bg-darkCard transition-colors">
         <div class="cascade-item p-6 sm:p-8 flex flex-col md:flex-row md:items-start gap-4 md:gap-10" style="--cascade-delay: 80ms">
           <div class="md:w-56 shrink-0">
-            <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-[11px] text-goldAccent dark:text-darkGold mb-2" data-i18n="exp1Period">
+            <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-xs text-goldAccent dark:text-darkGold mb-2" data-i18n="exp1Period">
               ONGOING
             </span>
-            <p class="font-medium text-ink dark:text-darkInk">McLaren Automotive</p>
-            <p class="font-mono text-xs text-slateText dark:text-darkSlate mt-1" data-i18n="exp1Type">Internship</p>
+            <p class="font-medium text-ink dark:text-darkInk">Mursch Web Solutions</p>
+            <!-- Add start date and location here when ready (e.g. "2026 · Location") -->
+            <p class="font-mono text-xs text-slateText dark:text-darkSlate mt-1" data-i18n="exp1Type">Entrepreneurial Venture</p>
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-medium text-ink dark:text-darkInk" data-i18n="exp1Role">Software / Web Development Intern</h3>
+            <h3 class="text-lg font-medium text-ink dark:text-darkInk" data-i18n="exp1Role">Founder &amp; Web Developer</h3>
             <p class="mt-2 text-sm leading-relaxed text-slateText dark:text-darkSlate" data-i18n="exp1Desc">
-              Supporting web and software development initiatives, building internal tools, and collaborating with engineering teams to streamline workflows and digital systems.
+              Helping local businesses establish good, modern, and personalised websites tailored to their brand, customers, and day-to-day needs.
             </p>
           </div>
         </div>
 
         <div class="cascade-item p-6 sm:p-8 flex flex-col md:flex-row md:items-start gap-4 md:gap-10" style="--cascade-delay: 160ms">
           <div class="md:w-56 shrink-0">
-            <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-[11px] text-slateText dark:text-darkSlate mb-2" data-i18n="exp2Period">
+            <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-xs text-slateText dark:text-darkSlate mb-2" data-i18n="exp2Period">
               COMPLETED
             </span>
             <p class="font-medium text-ink dark:text-darkInk">Links Unlimited Inc.</p>
@@ -227,15 +289,16 @@
         <div class="cascade-item p-6 sm:p-8 flex flex-col md:flex-row md:items-start gap-4 md:gap-10" style="--cascade-delay: 240ms">
           <div class="md:w-56 shrink-0">
             <div class="flex flex-wrap items-center gap-1.5 mb-2">
-              <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-[11px] text-slateText dark:text-darkSlate" data-i18n="exp3Badge">
+              <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-xs text-slateText dark:text-darkSlate" data-i18n="exp3Badge">
                 EDUCATION
               </span>
-              <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-[11px] text-goldAccent dark:text-darkGold" data-i18n="exp3Period">
+              <span class="inline-block rounded-full border border-subtleBorder bg-paper dark:border-darkBorder dark:bg-darkPaper px-2.5 py-0.5 font-mono text-xs text-goldAccent dark:text-darkGold" data-i18n="exp3Period">
                 ONGOING
               </span>
             </div>
             <p class="font-medium text-ink dark:text-darkInk">Purdue University, WL</p>
-            <p class="font-mono text-xs text-slateText dark:text-darkSlate mt-1" data-i18n="exp3Type">Dual Major</p>
+            <!-- Add expected graduation year here when ready (e.g. "Dual Major · Class of 202X") -->
+            <p class="font-mono text-xs text-slateText dark:text-darkSlate mt-1" data-i18n="exp3Type">Dual Major · West Lafayette, IN</p>
           </div>
           <div class="flex-1">
             <h3 class="text-lg font-medium text-ink dark:text-darkInk" data-i18n="exp3Role">Web Development &amp; Design + German</h3>
@@ -278,22 +341,36 @@
         </div>
 
         <div class="flex flex-col sm:items-end gap-4">
-          <div class="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onclick="copyEmail()"
-              class="rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper hover:bg-ink/85 dark:bg-darkInk dark:text-darkPaper dark:hover:bg-darkInk/85 transition-colors"
-            >
-              nmursch@purdue.edu
-            </button>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div data-magnetic class="inline-flex items-stretch overflow-hidden rounded-lg bg-ink dark:bg-darkInk">
+              <a
+                href="mailto:nathan.mursch@att.net"
+                class="px-4 py-2.5 text-sm font-medium text-paper hover:bg-white/10 dark:text-darkPaper dark:hover:bg-black/10 transition-colors"
+              >
+                nathan.mursch@att.net
+              </a>
+              <button
+                type="button"
+                id="copyEmailBtn"
+                onclick="copyEmail()"
+                aria-label="Copy email address"
+                title="Copy email address"
+                class="flex items-center justify-center border-l border-paper/20 px-3 text-paper hover:bg-white/10 dark:border-darkPaper/20 dark:text-darkPaper dark:hover:bg-black/10 transition-colors"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
             <a
-              href="https://linkedin.com/in/nmursch"
+              href="https://linkedin.com/in/nmursch/"
               target="_blank"
               rel="noopener noreferrer"
               data-magnetic
               class="rounded-lg border border-subtleBorder bg-white px-4 py-2.5 text-sm font-medium text-ink hover:border-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkInk dark:hover:border-darkSlate transition-colors"
             >
-              LinkedIn ↗
+              LinkedIn ↗<span class="sr-only"> (opens in new tab)</span>
             </a>
             <a
               href="https://github.com/saschakovac"
@@ -302,14 +379,14 @@
               data-magnetic
               class="rounded-lg border border-subtleBorder bg-white px-4 py-2.5 text-sm font-medium text-ink hover:border-ink dark:border-darkBorder dark:bg-darkCard dark:text-darkInk dark:hover:border-darkSlate transition-colors"
             >
-              GitHub ↗
+              GitHub ↗<span class="sr-only"> (opens in new tab)</span>
             </a>
           </div>
 
           <div class="flex items-center gap-6 pt-2 font-mono text-xs text-slateText dark:text-darkSlate">
             <span>© 2026 Nathan Mursch</span>
             <a href="#top" class="text-ink hover:text-goldAccent dark:text-darkInk dark:hover:text-darkGold transition-colors" data-i18n="backToTop">
-              good bye ↑
+              Back to top ↑
             </a>
           </div>
         </div>
@@ -318,14 +395,80 @@
   </main>
 
   <script>
+    function safeGetStorage(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (_) {
+        // Ignore storage errors in restricted browsing contexts.
+      }
+    }
+
+    function syncThemeButton() {
+      const btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const dict = translations[currentLang];
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      if (dict) {
+        btn.setAttribute('aria-label', isDark ? dict.themeToLight : dict.themeToDark);
+        btn.setAttribute('title', isDark ? dict.themeToLight : dict.themeToDark);
+      }
+    }
+
     function toggleTheme() {
       const root = document.documentElement;
       const isDark = root.classList.toggle('dark');
-      localStorage.setItem('nathan_portfolio_theme', isDark ? 'dark' : 'light');
+      safeSetStorage('nathan_portfolio_theme', isDark ? 'dark' : 'light');
+      syncThemeButton();
     }
+
+    function toggleMobileMenu() {
+      const nav = document.getElementById('mobileNav');
+      const btn = document.getElementById('mobileMenuToggle');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      if (!nav || !btn) return;
+      const isOpen = nav.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.setAttribute('aria-label', isOpen ? translations[currentLang].menuCloseLabel : translations[currentLang].menuOpenLabel);
+      openIcon.classList.toggle('hidden', isOpen);
+      closeIcon.classList.toggle('hidden', !isOpen);
+    }
+
+    function closeMobileMenu() {
+      const nav = document.getElementById('mobileNav');
+      const btn = document.getElementById('mobileMenuToggle');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      if (!nav || !btn || nav.classList.contains('hidden')) return;
+      nav.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', translations[currentLang].menuOpenLabel);
+      openIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
 
     const translations = {
       en: {
+        pageTitle: 'Nathan Mursch — Portfolio',
+        skipToContent: 'Skip to content',
+        themeToDark: 'Switch to dark mode',
+        themeToLight: 'Switch to light mode',
+        menuOpenLabel: 'Open navigation menu',
+        menuCloseLabel: 'Close navigation menu',
+        copyEmailLabel: 'Copy email address',
         navAbout: 'About',
         navExperience: 'Experience',
         navWork: 'Work',
@@ -333,27 +476,28 @@
         heroPrompt: 'hello, i am —',
         heroHeadline: 'Nathan Mursch, a dual major student at Purdue University studying <span class="italic">web development &amp; design</span> and <span class="italic">german</span>.',
         heroBio1: 'Hi, I\'m Nathan! I’m pursuing a dual major in <strong class="font-medium text-ink dark:text-darkInk">Web Development &amp; Design</strong> and <strong class="font-medium text-ink dark:text-darkInk">German</strong>. I have passion for anything and everything to do with computers; I love building real world solutions to any minute problems I find.',
-        heroBio2: 'With multiple personal projects and a completed internship @ Links Unlimited Inc., I have tangible experience in the field and want to find new ways to improve myself and the world!',
+        heroBio2: 'Currently building <strong class="font-medium text-ink dark:text-darkInk">Mursch Web Solutions</strong>, with a completed internship at <strong class="font-medium text-ink dark:text-darkInk">Links Unlimited Inc.</strong> and multiple personal projects, I have tangible experience in the field and want to find new ways to improve myself and the world!',
         heroBio3: 'Though I am a web development and design major, I have lots of experience with more software engineering and programming languages, including Java, Python, SQL, C#, and more. I am always looking to learn new skills and improve my existing ones.',
+        heroCtaWork: 'View Selected Work',
+        heroCtaResume: 'Download CV (.docx) ↓',
         metaEduLabel: 'EDUCATION',
         metaMajorLabel: 'SKILLS',
         metaMajorVal: 'Full Stack, Java, Python, SQL, C#...',
         metaFocusLabel: 'CURRENTLY',
-        metaFocusVal: 'Intern @ McLaren Automotive',
+        metaFocusVal: 'Building Mursch Web Solutions',
         expPrompt: 'where i\'ve worked —',
         expTitle: 'Experience &amp; Education',
-        expSectionTag: '01 / EXPERIENCE',
         exp1Period: 'ONGOING',
-        exp1Type: 'Internship',
-        exp1Role: 'Software / Web Development Intern',
-        exp1Desc: 'Supporting web and software development initiatives, building internal tools, and collaborating with engineering teams to streamline workflows and digital systems.',
+        exp1Type: 'Entrepreneurial Venture',
+        exp1Role: 'Founder &amp; Web Developer',
+        exp1Desc: 'Helping local businesses establish good, modern, and personalised websites tailored to their brand, customers, and day-to-day needs.',
         exp2Period: 'COMPLETED',
         exp2Type: '2024 · Cincinnati, OH',
         exp2Role: 'Computer Science / IT Intern',
         exp2Desc: 'Developed and tested internal tools, built and rebuilt SQL and C# reports, maintained databases, LAN infrastructure, and IT documentation.',
         exp3Badge: 'EDUCATION',
         exp3Period: 'ONGOING',
-        exp3Type: 'Dual Major',
+        exp3Type: 'Dual Major · West Lafayette, IN',
         exp3Role: 'Web Development &amp; Design + German',
         exp3Desc: 'Coursework spanning front-end web design, software engineering (Java, Python, SQL, C#), and German language and culture.',
         workPrompt: 'i made this —',
@@ -367,10 +511,18 @@
         footerPrompt: 'want to see more? —',
         footerTitle: 'Thanks for stopping by. Let’s start a conversation.',
         footerBody: 'Want to talk? Feel free to reach out!',
-        backToTop: 'good bye ↑',
-        copiedToast: 'Copied nmursch@purdue.edu to clipboard',
+        backToTop: 'Back to top ↑',
+        copiedToast: 'Copied nathan.mursch@att.net to clipboard',
+        copyFailedToast: 'Could not copy automatically. Please copy nathan.mursch@att.net manually.',
       },
       de: {
+        pageTitle: 'Nathan Mursch — Portfolio',
+        skipToContent: 'Zum Inhalt springen',
+        themeToDark: 'Zum Dunkelmodus wechseln',
+        themeToLight: 'Zum Hellmodus wechseln',
+        menuOpenLabel: 'Navigationsmenü öffnen',
+        menuCloseLabel: 'Navigationsmenü schließen',
+        copyEmailLabel: 'E-Mail-Adresse kopieren',
         navAbout: 'Über mich',
         navExperience: 'Erfahrung',
         navWork: 'Projekte',
@@ -378,27 +530,28 @@
         heroPrompt: 'hallo, ich bin —',
         heroHeadline: 'Nathan Mursch, ein Doppelstudent an der Purdue University in <span class="italic">Web Development &amp; Design</span> und <span class="italic">Germanistik</span>.',
         heroBio1: 'Hi, ich bin Nathan! Ich absolviere ein Doppelstudium in <strong class="font-medium text-ink dark:text-darkInk">Web Development &amp; Design</strong> und <strong class="font-medium text-ink dark:text-darkInk">Germanistik</strong>. Ich begeistere mich für alles rund um Computer und entwickle gerne praxisnahe Lösungen für alltägliche Probleme.',
-        heroBio2: 'Mit mehreren eigenen Projekten und einem abgeschlossenen Praktikum bei Links Unlimited Inc. bringe ich praktische Erfahrung mit und suche ständig nach neuen Wegen, mich weiterzuentwickeln und einen positiven Beitrag zu leisten.',
+        heroBio2: 'Derzeit baue ich <strong class="font-medium text-ink dark:text-darkInk">Mursch Web Solutions</strong> auf. Mit einem abgeschlossenen Praktikum bei <strong class="font-medium text-ink dark:text-darkInk">Links Unlimited Inc.</strong> und mehreren eigenen Projekten bringe ich praktische Erfahrung mit und suche ständig nach neuen Wegen, mich weiterzuentwickeln.',
         heroBio3: 'Obwohl mein Hauptfach Web Development &amp; Design ist, habe ich umfangreiche Erfahrung in Softwareentwicklung und Programmiersprachen wie Java, Python, SQL, C# und mehr. Ich lerne immer gerne neue Fähigkeiten dazu und vertiefe mein bestehendes Wissen.',
+        heroCtaWork: 'Projekte ansehen',
+        heroCtaResume: 'Lebenslauf herunterladen (.docx) ↓',
         metaEduLabel: 'AUSBILDUNG',
         metaMajorLabel: 'SKILLS',
         metaMajorVal: 'Full Stack, Java, Python, SQL, C#...',
         metaFocusLabel: 'AKTUELL',
-        metaFocusVal: 'Praktikant @ McLaren Automotive',
+        metaFocusVal: 'Aufbau von Mursch Web Solutions',
         expPrompt: 'wo ich gearbeitet habe —',
         expTitle: 'Erfahrung &amp; Ausbildung',
-        expSectionTag: '01 / ERFAHRUNG',
         exp1Period: 'LAUFEND',
-        exp1Type: 'Praktikum',
-        exp1Role: 'Praktikant Software- / Webentwicklung',
-        exp1Desc: 'Unterstützung bei Web- und Softwareentwicklungsprojekten, Entwicklung interner Tools sowie Zusammenarbeit mit Engineering-Teams zur Optimierung digitaler Systeme und Abläufe.',
+        exp1Type: 'Eigenes Projekt / Gründung',
+        exp1Role: 'Gründer &amp; Webentwickler',
+        exp1Desc: 'Unterstützung lokaler Unternehmen dabei, gute, moderne und personalisierte Websites zu erhalten – abgestimmt auf ihre Marke, Kunden und täglichen Anforderungen.',
         exp2Period: 'ABGESCHLOSSEN',
         exp2Type: '2024 · Cincinnati, OH',
         exp2Role: 'Informatik- / IT-Praktikant',
         exp2Desc: 'Entwickelte und testete interne Tools, erstellte und überarbeitete SQL- und C#-Berichte und betreute Datenbanken, LAN-Infrastruktur sowie IT-Dokumentation.',
         exp3Badge: 'AUSBILDUNG',
         exp3Period: 'LAUFEND',
-        exp3Type: 'Doppelstudium',
+        exp3Type: 'Doppelstudium · West Lafayette, IN',
         exp3Role: 'Web Development &amp; Design + Germanistik',
         exp3Desc: 'Studium mit Schwerpunkten auf Front-End-Webdesign, Softwareentwicklung (Java, Python, SQL, C#) sowie deutscher Sprache und Kultur.',
         workPrompt: 'das habe ich gemacht —',
@@ -412,19 +565,21 @@
         footerPrompt: 'lust auf mehr? —',
         footerTitle: 'Danke fürs Vorbeischauen. Kommen wir ins Gespräch.',
         footerBody: 'Lust auf ein Gespräch? Schreib mir gerne!',
-        backToTop: 'auf wiedersehen ↑',
-        copiedToast: 'nmursch@purdue.edu in die Zwischenablage kopiert',
+        backToTop: 'Nach oben ↑',
+        copiedToast: 'nathan.mursch@att.net in die Zwischenablage kopiert',
+        copyFailedToast: 'Automatisches Kopieren fehlgeschlagen. Bitte nathan.mursch@att.net manuell kopieren.',
       }
     };
 
     let currentLang = 'en';
 
-    function setLanguage(lang) {
+    function setLanguage(lang, isInitial = false) {
       if (!translations[lang]) return;
       currentLang = lang;
-      localStorage.setItem('nathan_portfolio_lang', lang);
+      safeSetStorage('nathan_portfolio_lang', lang);
       const dict = translations[lang];
-      document.documentElement.lang = lang;
+      document.documentElement.lang = lang === 'en' ? 'en-GB' : lang;
+      document.title = dict.pageTitle;
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
@@ -433,22 +588,40 @@
         }
       });
 
+      const copyBtn = document.getElementById('copyEmailBtn');
+      if (copyBtn) {
+        copyBtn.setAttribute('aria-label', dict.copyEmailLabel);
+        copyBtn.setAttribute('title', dict.copyEmailLabel);
+      }
+
+      const menuBtn = document.getElementById('mobileMenuToggle');
+      if (menuBtn) {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-label', isOpen ? dict.menuCloseLabel : dict.menuOpenLabel);
+      }
+
       const btnEn = document.getElementById('btnEn');
       const btnDe = document.getElementById('btnDe');
       const langSlider = document.getElementById('langSlider');
 
       if (lang === 'en') {
         langSlider.style.transform = 'translateX(0%)';
-        btnEn.className = 'relative z-10 rounded px-2 py-1 font-medium text-paper dark:text-darkPaper transition-colors duration-200';
-        btnDe.className = 'relative z-10 rounded px-2 py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors duration-200';
+        btnEn.setAttribute('aria-pressed', 'true');
+        btnDe.setAttribute('aria-pressed', 'false');
+        btnEn.className = 'relative z-10 min-h-[36px] sm:min-h-[30px] rounded px-3 py-1.5 sm:px-2.5 sm:py-1 font-medium text-paper dark:text-darkPaper transition-colors duration-200';
+        btnDe.className = 'relative z-10 min-h-[36px] sm:min-h-[30px] rounded px-3 py-1.5 sm:px-2.5 sm:py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors duration-200';
       } else {
         langSlider.style.transform = 'translateX(100%)';
-        btnDe.className = 'relative z-10 rounded px-2 py-1 font-medium text-paper dark:text-darkPaper transition-colors duration-200';
-        btnEn.className = 'relative z-10 rounded px-2 py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors duration-200';
+        btnDe.setAttribute('aria-pressed', 'true');
+        btnEn.setAttribute('aria-pressed', 'false');
+        btnDe.className = 'relative z-10 min-h-[36px] sm:min-h-[30px] rounded px-3 py-1.5 sm:px-2.5 sm:py-1 font-medium text-paper dark:text-darkPaper transition-colors duration-200';
+        btnEn.className = 'relative z-10 min-h-[36px] sm:min-h-[30px] rounded px-3 py-1.5 sm:px-2.5 sm:py-1 text-slateText hover:text-ink dark:text-darkSlate dark:hover:text-darkInk transition-colors duration-200';
       }
 
+      syncThemeButton();
       buildHeroWordCascade();
-      renderProjects();
+      renderProjects(false);
+      replayCascades();
     }
 
     // Edit project entries directly in this array to update the portfolio.
@@ -456,6 +629,8 @@
       {
         id: 1,
         number: '01',
+        url: 'https://github.com/saschakovac/cs2-esea-scout',
+        urlLabel: 'GitHub ↗',
         en: {
           status: 'SHIPPED · PYTHON &amp; DATA PIPELINE',
           title: 'CS2 Opponent Scouting Pipeline',
@@ -508,7 +683,7 @@
           status: 'SHIPPED · PYTHON LIBRARY &amp; DISCORD BOT',
           title: 'Pyfaceitcs2 &amp; ESEA Match Discord Bot',
           tag: 'Python · FACEIT API · Discord Bot',
-          whatWhy: 'Rebuilt the pyfaceit library for CS2 to power a custom Discord bot that fetches FACEIT stats, sends automated channel notifications for upcoming ESEA matches, and posts match reports afterward.',
+          whatWhy: 'Rebuilt the pyfaceit library for CS2 to power a custom Discord bot that fetches FACEIT stats, sends automated channel notifications for upcoming ESEA matches, and posts match reports afterwards.',
           how: 'Updated the Python API wrapper for CS2 FACEIT endpoints (Pyfaceitcs2) and integrated it into a Discord bot for scheduled match alerts and automated post-match reporting.',
           withWhom: 'Individual · Built for team Discord operations',
           whenWhere: 'Aug 2025 · Personal Project'
@@ -525,23 +700,25 @@
       }
     ];
 
-    function renderProjects() {
+    function renderProjects(skipAnimation = false) {
       const grid = document.getElementById('projectsGrid');
       const dict = translations[currentLang];
 
       grid.innerHTML = projects.map((proj, idx) => {
         const copy = proj[currentLang] || proj.en;
         const linkHtml = proj.url
-          ? `<a href="${proj.url}" target="_blank" rel="noopener noreferrer" data-magnetic class="self-start sm:self-center rounded-lg border border-subtleBorder bg-paper px-3.5 py-2 font-mono text-xs text-ink hover:border-ink dark:border-darkBorder dark:bg-darkPaper dark:text-darkInk dark:hover:border-darkSlate transition-colors">${proj.urlLabel || 'View ↗'}</a>`
+          ? `<a href="${proj.url}" target="_blank" rel="noopener noreferrer" data-magnetic class="self-start sm:self-center rounded-lg border border-subtleBorder bg-paper px-3.5 py-2 font-mono text-xs text-ink hover:border-ink dark:border-darkBorder dark:bg-darkPaper dark:text-darkInk dark:hover:border-darkSlate transition-colors">${proj.urlLabel || 'View ↗'}<span class="sr-only"> (opens in new tab)</span></a>`
           : '';
 
+        const visibleClass = skipAnimation ? 'is-visible' : '';
+
         return `
-          <article class="cascade-item group rounded-2xl border border-subtleBorder bg-white hover:border-ink/40 dark:border-darkBorder dark:bg-darkCard dark:hover:border-darkSlate/40 p-6 sm:p-8 transition-colors" style="--cascade-delay: ${(idx + 1) * 90}ms">
+          <article class="cascade-item ${visibleClass} group rounded-2xl border border-subtleBorder bg-white hover:border-ink/40 dark:border-darkBorder dark:bg-darkCard dark:hover:border-darkSlate/40 p-6 sm:p-8 transition-colors" style="--cascade-delay: ${(idx + 1) * 90}ms">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-subtleBorder dark:border-darkBorder pb-5">
               <div>
                 <div class="flex flex-wrap items-center gap-3 mb-2">
                   <span class="font-mono text-xs text-goldAccent dark:text-darkGold">${dict.projPrefix} ${proj.number}</span>
-                  <span class="rounded-full bg-paper border border-subtleBorder dark:bg-darkPaper dark:border-darkBorder px-2.5 py-0.5 font-mono text-[11px] text-slateText dark:text-darkSlate">
+                  <span class="rounded-full bg-paper border border-subtleBorder dark:bg-darkPaper dark:border-darkBorder px-2.5 py-0.5 font-mono text-xs text-slateText dark:text-darkSlate">
                     ${copy.status}
                   </span>
                 </div>
@@ -552,27 +729,27 @@
 
             <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
               <div>
-                <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">${dict.projWhatWhyLabel}</span>
+                <span class="block font-mono text-xs text-slateText dark:text-darkSlate mb-1">${dict.projWhatWhyLabel}</span>
                 <p class="text-slateText dark:text-darkSlate leading-relaxed">${copy.whatWhy}</p>
               </div>
               <div>
-                <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">${dict.projHowLabel}</span>
+                <span class="block font-mono text-xs text-slateText dark:text-darkSlate mb-1">${dict.projHowLabel}</span>
                 <p class="text-slateText dark:text-darkSlate leading-relaxed">${copy.how}</p>
               </div>
             </div>
 
             <div class="mt-5 pt-4 border-t border-subtleBorder dark:border-darkBorder grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               <div>
-                <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">${dict.projFocusLabel}</span>
-                <span class="text-slateText dark:text-darkSlate">${copy.tag}</span>
+                <span class="block font-mono text-xs text-slateText dark:text-darkSlate mb-1">${dict.projFocusLabel}</span>
+                <span class="text-ink dark:text-darkInk">${copy.tag}</span>
               </div>
               <div>
-                <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">${dict.projWithWhomLabel}</span>
-                <span class="text-slateText dark:text-darkSlate">${copy.withWhom}</span>
+                <span class="block font-mono text-xs text-slateText dark:text-darkSlate mb-1">${dict.projWithWhomLabel}</span>
+                <span class="text-ink dark:text-darkInk">${copy.withWhom}</span>
               </div>
               <div>
-                <span class="block font-mono text-[11px] text-ink/50 dark:text-darkInk/50 mb-1">${dict.projWhenWhereLabel}</span>
-                <span class="text-slateText dark:text-darkSlate">${copy.whenWhere}</span>
+                <span class="block font-mono text-xs text-slateText dark:text-darkSlate mb-1">${dict.projWhenWhereLabel}</span>
+                <span class="text-ink dark:text-darkInk">${copy.whenWhere}</span>
               </div>
             </div>
           </article>
@@ -580,7 +757,9 @@
       }).join('');
 
       initMagneticButtons();
-      observeCascades();
+      if (!skipAnimation) {
+        observeCascades();
+      }
     }
 
     function buildHeroWordCascade() {
@@ -620,6 +799,15 @@
 
     let cascadeObserver = null;
 
+    function replayCascades() {
+      const items = document.querySelectorAll('.cascade-item');
+      items.forEach((el) => {
+        el.classList.remove('is-visible');
+        void el.offsetWidth;
+      });
+      observeCascades();
+    }
+
     function observeCascades() {
       const items = document.querySelectorAll('.cascade-item:not(.is-visible)');
       if (!items.length) return;
@@ -646,16 +834,46 @@
       items.forEach((el) => cascadeObserver.observe(el));
     }
 
+    function initScrollSpy() {
+      if (!('IntersectionObserver' in window)) return;
+      const sections = document.querySelectorAll('main > section[id], main > footer[id]');
+      const navLinks = document.querySelectorAll('[data-nav-link]');
+      if (!sections.length || !navLinks.length) return;
+
+      const setActive = (id) => {
+        navLinks.forEach((link) => {
+          if (link.getAttribute('href') === `#${id}`) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
     function initMagneticButtons() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-      document.querySelectorAll('button:not(header button), [data-magnetic]').forEach((el) => {
+      document.querySelectorAll('[data-magnetic]').forEach((el) => {
         if (el.dataset.magneticBound === '1') return;
         el.dataset.magneticBound = '1';
 
-        const strength = parseFloat(el.dataset.magneticStrength || '0.32');
-        const maxPull = parseFloat(el.dataset.magneticMax || '8');
+        const strength = parseFloat(el.dataset.magneticStrength || '0.16');
+        const maxPull = parseFloat(el.dataset.magneticMax || '4');
         let tx = 0;
         let ty = 0;
 
@@ -689,43 +907,65 @@
     let toastTimer = null;
 
     async function copyEmail() {
-      const email = 'nmursch@purdue.edu';
+      const email = 'nathan.mursch@att.net';
+      let copied = false;
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(email);
-        } else {
-          throw new Error('Clipboard API unavailable');
+          copied = true;
         }
-      } catch {
-        const tempInput = document.createElement('input');
-        tempInput.value = email;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
+      } catch (_) {
+        copied = false;
       }
-      showToast(translations[currentLang].copiedToast);
+
+      if (!copied) {
+        try {
+          const tempInput = document.createElement('input');
+          tempInput.value = email;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          copied = document.execCommand('copy') === true;
+          document.body.removeChild(tempInput);
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        showToast(translations[currentLang].copiedToast, false);
+      } else {
+        showToast(translations[currentLang].copyFailedToast, true);
+      }
     }
 
-    function showToast(msg) {
+    function showToast(msg, isError = false) {
       const toast = document.getElementById('toast');
+      const dot = document.getElementById('toastDot');
       document.getElementById('toastMessage').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
+      dot.className = isError
+        ? 'h-2 w-2 rounded-full bg-red-500'
+        : 'h-2 w-2 rounded-full bg-goldAccent dark:bg-darkGold';
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2800);
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      }, 3200);
     }
 
-    const savedLang = localStorage.getItem('nathan_portfolio_lang');
+    const savedLang = safeGetStorage('nathan_portfolio_lang');
     if (savedLang && translations[savedLang]) {
-      setLanguage(savedLang);
+      setLanguage(savedLang, true);
     } else {
+      syncThemeButton();
       buildHeroWordCascade();
-      renderProjects();
+      renderProjects(false);
     }
+    initScrollSpy();
   </script>
 </body>
 </html>
